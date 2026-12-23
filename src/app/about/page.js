@@ -1,12 +1,18 @@
 import React from 'react'
-import Summery from '@/components/sections/summery'
+import Summary from '@/components/sections/summary'
+import Skills from '@/components/sections/skills'
 import Resume from '@/components/sections/resume'
+
+export const metadata = {
+    title: "About — Juan Pablo Lamas",
+}
 
 const About = () => {
     return (
         <>
-            <Summery />
-            <Resume />        
+            <Summary />
+            <Skills />
+            <Resume />
         </>
     )
 }

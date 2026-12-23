@@ -1,11 +1,13 @@
 import React from 'react'
-import Portfolio from '../../components/sections/portfolio'
+import Portfolio from '@/components/sections/portfolio'
+
+export const metadata = {
+    title: "Work — Juan Pablo Lamas",
+}
 
 const Works = () => {
     return (
-        <>
-            <Portfolio className={"innerpage-single-area"} />
-        </>
+        <Portfolio isPage />
     )
 }
 

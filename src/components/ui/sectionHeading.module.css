@@ -1,0 +1,62 @@
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 64px;
+    margin-bottom: clamp(40px, 6vh, 72px);
+}
+
+.main {
+    flex: 1 1 520px;
+}
+
+.title {
+    margin: 0;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+}
+
+.section .title {
+    max-width: 16ch; /* ch of the title font, so line length scales with size */
+    font-size: clamp(36px, 4.6vw, 72px);
+}
+
+/* Inner page intro (Works, About, Contact) — larger, more air on top */
+.page {
+    padding-top: clamp(40px, 10vh, 120px);
+}
+
+.page .title {
+    max-width: 14ch;
+    font-size: clamp(44px, 7vw, 112px);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+}
+
+.muted {
+    color: var(--color-text-muted);
+}
+
+.aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 44ch;
+}
+
+.text {
+    color: var(--color-text-muted);
+    font-size: clamp(16px, 1.15vw, 19px);
+    line-height: 1.55;
+}
+
+.text p {
+    margin: 0;
+}
+
+.text p + p {
+    margin-top: 1em;
+}

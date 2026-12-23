@@ -1,0 +1,66 @@
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 120px);
+}
+
+.photo {
+    max-width: 440px;
+}
+
+.photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1; /* source PNG has transparent space above/below the circle */
+    object-fit: cover;
+}
+
+.copy {
+    max-width: 52ch;
+    margin-bottom: 36px;
+    color: var(--color-text-muted);
+    font-size: clamp(16px, 1.15vw, 19px);
+    line-height: 1.6;
+}
+
+.copy p {
+    margin: 0 0 1em;
+}
+
+/* ---------- quick facts ---------- */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 40px;
+    margin: clamp(64px, 10vh, 112px) 0 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+}
+
+.fact dt {
+    margin-bottom: 6px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.fact dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+@media (max-width: 860px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        max-width: 240px;
+    }
+
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

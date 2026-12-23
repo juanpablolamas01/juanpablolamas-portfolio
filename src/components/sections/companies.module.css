@@ -1,0 +1,57 @@
+.companies {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding-top: 28px;
+    border-top: 1px solid var(--color-border);
+}
+
+.label {
+    flex-shrink: 0;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px clamp(28px, 4vw, 64px);
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The logo PNG is used as a mask, so its color comes from the background token */
+.logo {
+    display: block;
+    height: 26px;
+    background: var(--color-text-muted);
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+    mask-mode: luminance; /* keeps only the white shapes, so outlined logos (Howdy) don't fill solid */
+    transition: background-color .3s var(--ease);
+}
+
+.logo:hover {
+    background: var(--color-text);
+}
+
+@media (max-width: 860px) {
+    .companies {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .list {
+        justify-content: flex-start;
+    }
+
+    .logo {
+        height: 22px;
+    }
+}

@@ -1,0 +1,205 @@
+/* ---------- intro ---------- */
+.intro {
+    padding-top: clamp(32px, 7vh, 88px);
+    padding-bottom: clamp(40px, 6vh, 72px);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: clamp(32px, 6vh, 64px);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .3s var(--ease), gap .4s var(--ease);
+}
+
+.back:hover {
+    gap: 10px;
+    color: var(--color-text);
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+
+.title {
+    max-width: 18ch;
+    margin: 0 0 clamp(40px, 7vh, 80px);
+    font-size: clamp(40px, 6.4vw, 104px);
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    line-height: 1;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 40px;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+.facts dt {
+    margin-bottom: 6px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.facts dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.cover {
+    border-radius: var(--radius);
+    background: var(--color-bg-alt);
+}
+
+/* ---------- case study body: a reading column; media breaks out wider ---------- */
+.body {
+    --measure: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: clamp(64px, 10vh, 120px);
+}
+
+.body > * {
+    width: 100%;
+    max-width: var(--measure);
+}
+
+.h2 {
+    margin: clamp(48px, 8vh, 96px) 0 24px;
+    font-size: clamp(28px, 2.8vw, 44px);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+.body > .h2:first-child {
+    margin-top: 0;
+}
+
+.h3 {
+    margin: 40px 0 16px;
+    font-size: clamp(20px, 1.6vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.p {
+    margin: 0 0 1.2em;
+    color: var(--color-text-muted);
+    font-size: clamp(17px, 1.2vw, 19px);
+    line-height: 1.7;
+}
+
+.list {
+    margin: 0 0 1.6em;
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    position: relative;
+    padding: 12px 0 12px 28px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: clamp(16px, 1.1vw, 18px);
+    line-height: 1.55;
+}
+
+.list li:last-child {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.35em;
+    width: 12px;
+    height: 1px;
+    background: var(--color-accent);
+}
+
+/* Images and carousels are wider than the text column */
+.body > div:has(.media),
+.body > .wide,
+.body > .media {
+    max-width: 1100px;
+    margin-block: clamp(32px, 5vh, 64px);
+}
+
+.media {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--color-bg-alt);
+}
+
+.figure {
+    margin: 0;
+}
+
+.figure figcaption {
+    margin-top: 14px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+/* ---------- next project ---------- */
+.next {
+    display: block;
+    padding-block: clamp(48px, 8vh, 96px) var(--section-y);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.nextTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    font-size: clamp(32px, 5vw, 80px);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+    transition: color .3s var(--ease);
+}
+
+.nextArrow {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 6vw, 96px);
+    height: clamp(56px, 6vw, 96px);
+    border-radius: 50%;
+    background: var(--color-text);
+    color: var(--color-bg);
+    transition: transform .6s var(--ease), background-color .3s var(--ease);
+}
+
+.next:hover .nextTitle {
+    color: var(--color-accent);
+}
+
+.next:hover .nextArrow {
+    transform: rotate(45deg);
+    background: var(--color-accent);
+}
+
+@media (max-width: 860px) {
+    .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

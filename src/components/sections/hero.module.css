@@ -1,0 +1,98 @@
+.hero {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: calc(100svh - var(--header-h));
+    max-width: calc(var(--max-w) + var(--pad) * 2);
+    margin-inline: auto;
+    padding: clamp(24px, 4vh, 48px) var(--pad) clamp(32px, 5vh, 56px);
+}
+
+/* Text on the left, portrait on the right; both rest on the companies line */
+.top {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 64px);
+}
+
+.intro {
+    align-self: center;
+    padding-block: clamp(32px, 6vh, 80px);
+}
+
+.greeting {
+    margin: 0 0 clamp(16px, 2.5vh, 28px);
+    color: var(--color-text-muted);
+    font-size: clamp(16px, 1.2vw, 19px);
+    font-weight: 500;
+}
+
+/* ---------- headline ---------- */
+.title {
+    max-width: 11ch;
+    margin: 0 0 clamp(24px, 4vh, 40px);
+    font-size: clamp(48px, 7vw, 116px);
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+}
+
+.titleMuted {
+    color: var(--color-text-muted);
+}
+
+/* ---------- sub + CTAs ---------- */
+.sub {
+    max-width: 50ch;
+    margin: 0 0 clamp(28px, 4vh, 40px);
+    color: var(--color-text-muted);
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.6;
+}
+
+.ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- portrait ---------- */
+.photo {
+    justify-self: end;
+    align-self: end;
+    display: flex;
+    justify-content: center;
+}
+
+.photo img {
+    width: auto;
+    height: min(72svh, 700px);
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+@media (max-width: 860px) {
+    .top {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        padding-block: 24px 8px;
+    }
+
+    .photo {
+        justify-self: center;
+    }
+
+    .photo img {
+        height: min(56svh, 460px);
+    }
+}
+
+@media (max-width: 560px) {
+    .ctas > a {
+        flex: 1;
+        padding: 0 20px;
+    }
+}

@@ -1,0 +1,73 @@
+.page {
+    padding-bottom: var(--section-y);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 7vh, 88px) clamp(20px, 2.5vw, 40px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Every other card drops a bit for a staggered, editorial rhythm */
+.grid > li:nth-child(even) {
+    margin-top: clamp(0px, 8vw, 120px);
+}
+
+/* ---------- category filter (Works page) ---------- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.filter {
+    position: relative;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .3s var(--ease);
+}
+
+.filter:hover {
+    color: var(--color-text);
+}
+
+.filter[aria-pressed="true"] {
+    color: var(--color-bg);
+}
+
+/* Active pill background slides between buttons (shared layoutId) */
+.filterBg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-text);
+}
+
+.filterLabel {
+    position: relative;
+}
+
+.filterLabel sup {
+    margin-left: 2px;
+    font-size: 10px;
+    opacity: .7;
+}
+
+@media (max-width: 860px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid > li:nth-child(even) {
+        margin-top: 0;
+    }
+}

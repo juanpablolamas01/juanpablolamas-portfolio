@@ -1,7 +1,17 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
-import { projectsData } from '@/utlits/fackData/projectData'
+import { notFound } from 'next/navigation'
+import { RiArrowLeftLine, RiArrowRightUpLine } from '@remixicon/react'
+import { projectsData } from '@/data/projects'
 import InfiniteCarousel from '@/components/InfiniteCarousel'
+import RevealText from '@/components/animations/revealText'
+import SlideUp from '@/components/animations/slideUp'
+import ParallaxImage from '@/components/animations/parallaxImage'
+import styles from './page.module.css'
+
+const sortedProjects = [...projectsData].sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id))
+const getProject = (id) => projectsData.find(p => p.id === parseInt(id))
 
 // Generar rutas estáticas en build time
 export async function generateStaticParams() {
@@ -10,58 +20,68 @@ export async function generateStaticParams() {
     }))
 }
 
+export function generateMetadata({ params }) {
+    const project = getProject(params.id)
+    return project ? { title: `${project.title} — Juan Pablo Lamas` } : {}
+}
+
 // Content Section Renderer
 const ContentSection = ({ section }) => {
     switch (section.type) {
         case 'heading':
             const HeadingTag = `h${section.level}`;
-            return <HeadingTag className="mb-20">{section.text}</HeadingTag>;
+            return <HeadingTag className={styles[`h${section.level}`]}>{section.text}</HeadingTag>;
 
         case 'paragraph':
-            return <p className="mb-20">{section.text}</p>;
+            return <p className={styles.p}>{section.text}</p>;
 
         case 'image':
             return (
-                <div className="content-image mb-30">
+                <SlideUp>
                     <Image
-                        width={1200}
-                        height={800}
-                        sizes="100%"
-                        style={{width:"100%", height:"auto", objectFit:"contain", borderRadius: "16px"}}
+                        width={1920}
+                        height={1249}
+                        sizes="(max-width: 1100px) 100vw, 1100px"
+                        className={styles.media}
                         src={section.src}
                         alt={section.alt}
                     />
-                </div>
+                </SlideUp>
             );
 
         case 'image-with-caption':
             return (
-                <figure className="content-image-with-caption mb-30">
-                    <Image
-                        width={1200}
-                        height={800}
-                        sizes="100%"
-                        style={{width:"100%", height:"auto", objectFit:"contain", borderRadius: "16px"}}
-                        src={section.src}
-                        alt={section.alt}
-                    />
-                    <figcaption className="mt-10" style={{fontSize: "14px", opacity: 0.7}}>
-                        {section.caption}
-                    </figcaption>
-                </figure>
+                <SlideUp>
+                    <figure className={styles.figure}>
+                        <Image
+                            width={1920}
+                            height={1249}
+                            sizes="(max-width: 1100px) 100vw, 1100px"
+                            className={styles.media}
+                            src={section.src}
+                            alt={section.alt}
+                        />
+                        <figcaption>{section.caption}</figcaption>
+                    </figure>
+                </SlideUp>
             );
 
         case 'list':
             return (
-                <ul className="content-list mb-20" style={{paddingLeft: "20px"}}>
+                <ul className={styles.list}>
                     {section.items.map((item, index) => (
-                        <li key={index} style={{marginBottom: "8px"}}>{item}</li>
+                        // Data items start with "- "; the bullet is drawn in CSS
+                        <li key={index}>{item.replace(/^-\s*/, '')}</li>
                     ))}
                 </ul>
             );
 
         case 'carousel':
-            return <InfiniteCarousel images={section.images} />;
+            return (
+                <div className={styles.wide}>
+                    <InfiniteCarousel images={section.images} />
+                </div>
+            );
 
         default:
             return null;
@@ -69,112 +89,85 @@ const ContentSection = ({ section }) => {
 }
 
 const SingleProject = ({ params }) => {
-    const projectId = parseInt(params.id)
-    const project = projectsData.find(p => p.id === projectId)
+    const project = getProject(params.id)
 
-    // Manejar proyecto no encontrado
-    if (!project) {
-        return (
-            <div className="container">
-                <div className="row">
-                    <div className="col-12 text-center py-5">
-                        <h1>Proyecto no encontrado</h1>
-                        <p>El proyecto que buscas no existe.</p>
-                    </div>
-                </div>
-            </div>
-        )
-    }
+    if (!project) notFound()
+
+    const index = sortedProjects.findIndex(p => p.id === project.id)
+    const next = sortedProjects[(index + 1) % sortedProjects.length]
+
+    const facts = [
+        { label: 'Year', value: project.year },
+        { label: 'Client', value: project.client },
+        { label: 'Services', value: project.services },
+        { label: 'Project', value: project.projectType },
+    ]
 
     return (
-        <div className="single-project-page-design">
-            {/* Title Section */}
+        <article>
+            <header className={`container ${styles.intro}`}>
+                <SlideUp>
+                    <Link href="/works" className={styles.back}><RiArrowLeftLine size={16} aria-hidden="true" /> All work</Link>
+                </SlideUp>
+                <SlideUp>
+                    <p className={`eyebrow ${styles.eyebrow}`}>{project.subtitle}</p>
+                </SlideUp>
+                <RevealText as="h1" className={styles.title} segments={[{ text: project.title }]} />
+                <dl className={styles.facts}>
+                    {facts.map(({ label, value }, i) => (
+                        <SlideUp key={label} delay={i + 2}>
+                            <div>
+                                <dt>{label}</dt>
+                                <dd>{value}</dd>
+                            </div>
+                        </SlideUp>
+                    ))}
+                </dl>
+            </header>
+
             <div className="container">
-                <div className="row">
-                    <div className="col-lg-12 text-center">
-                        <p>{project.subtitle}</p>
-                        <h1 className="mb-30">{project.title}</h1>
-                    </div>
-                </div>
+                <ParallaxImage
+                    src={project.coverImage || project.mainImage}
+                    alt={project.title}
+                    width={1920}
+                    height={1249}
+                    className={styles.cover}
+                    priority
+                />
             </div>
 
-            {/* Cover Image - CONTAINED */}
-            <div className="container mb-40">
-                <div className="row">
-                    <div className="col-lg-12">
-                        <div className="project-cover-image container-inner">
-                            <Image
-                                width={1200}
-                                height={600}
-                                sizes='100vw'
-                                style={{width:"100%", height:"auto", borderRadius: "16px"}}
-                                src={project.coverImage || project.mainImage}
-                                alt={project.title}
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div className="container pt-30">
-                <div className="row">
-                    <div className="col-lg-4">
-                        {/* <!-- START SINGLE LEFT DESIGN AREA --> */}
-                        <div className="single-project-page-left wow fadeInUp delay-0-2s">
-                            <div className="single-info">
-                                <p>Year</p>
-                                <h3>{project.year}</h3>
-                            </div>
-                            <div className="single-info">
-                                <p>Client</p>
-                                <h3>{project.client}</h3>
-                            </div>
-                            <div className="single-info">
-                                <p>Services</p>
-                                <h3>{project.services}</h3>
-                            </div>
-                            <div className="single-info">
-                                <p>Project</p>
-                                <h3>{project.projectType}</h3>
-                            </div>
-                        </div>
-                        {/* <!-- / END SINGLE LEFT DESIGN AREA --> */}
-                    </div>
-                    {/* <!-- START SINGLE RIGHT DESIGN AREA --> */}
-                    <div className="col-lg-8">
-                        <div className="single-project-page-right wow fadeInUp delay-0-4s">
-                            {project.contentSections ? (
-                                project.contentSections.map((section, index) => (
-                                    <ContentSection key={index} section={section} />
-                                ))
-                            ) : (
-                                // FALLBACK para proyectos sin contentSections
-                                <>
-                                    <h2 className="mb-20">Description</h2>
-                                    {project.description?.map((paragraph, index) => (
-                                        <p key={index} className="mb-20">{paragraph}</p>
-                                    ))}
-                                </>
-                            )}
-                        </div>
-                    </div>
-                    {/* <!-- / END SINGLE RIGHT DESIGN AREA --> */}
-                </div>
-
-                {/* <!-- START SINGLE PAGE GALLERY DESIGN AREA --> */}
-                {project.galleryImages && project.galleryImages.length > 0 && (
-                    <div className="row pt-30">
-                        {project.galleryImages.map((image, index) => (
-                            <div key={index} className="col-lg-6">
-                                <div className={`single-image wow fadeInUp delay-0-${(index + 1) * 2}s`}>
-                                    <Image width={633} height={679} sizes='100%' style={{width:"100%", height:"auto"}} src={image} alt={`${project.title} gallery ${index + 1}`} />
-                                </div>
-                            </div>
+            <div className={`container ${styles.body}`}>
+                {project.contentSections ? (
+                    project.contentSections.map((section, i) => (
+                        <ContentSection key={i} section={section} />
+                    ))
+                ) : (
+                    // FALLBACK para proyectos sin contentSections
+                    <>
+                        <h2 className={styles.h2}>Description</h2>
+                        {project.description?.map((paragraph, i) => (
+                            <p key={i} className={styles.p}>{paragraph}</p>
                         ))}
-                    </div>
+                    </>
                 )}
-                {/* <!--  / END SINGLE PAGE GALLERY DESIGN AREA --> */}
+
+                {project.galleryImages?.length > 0 && project.galleryImages.map((image, i) => (
+                    <Image key={i} width={1920} height={1249} sizes="(max-width: 1100px) 100vw, 1100px" className={styles.media} src={image} alt={`${project.title} gallery ${i + 1}`} />
+                ))}
             </div>
-        </div>
+
+            {next.id !== project.id && (
+                <div className="container">
+                    <Link href={`/single-project/${next.id}`} className={styles.next}>
+                        <span className="eyebrow">Next project</span>
+                        <span className={styles.nextTitle}>
+                            {next.title}
+                            <span className={styles.nextArrow} aria-hidden="true"><RiArrowRightUpLine size={28} /></span>
+                        </span>
+                    </Link>
+                </div>
+            )}
+        </article>
     )
 }
 

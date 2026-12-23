@@ -1,25 +1,18 @@
 import React from 'react'
-import ContactOption from '../../components/sections/contact/contactOption'
+import SectionHeading from '@/components/ui/sectionHeading'
+import ContactOption from '@/components/sections/contact/contactOption'
+
+export const metadata = {
+  title: "Contact — Juan Pablo Lamas",
+}
 
 const Contact = () => {
   return (
-    <section id="contact" className="contact-area innerpage-single-area">
-      <div className="container">
-        <div className="container-inner">
-          <div className="row">
-            <div className="col-xl-12 col-lg-12">
-              <div className="section-title text-center wow fadeInUp delay-0-2s">
-                <p>contact</p>
-                <h2>Get in Touch with Me!</h2>
-              </div>
-            </div>
-          </div>
-          <div className="row">
-            <ContactOption />
-            {/* <ContactForm /> */}
-          </div>
-        </div>
-      </div>
+    <section className="container" style={{ paddingBottom: 'var(--section-y)' }}>
+      <SectionHeading as="h1" size="page" eyebrow="Contact" title="Get in touch" mutedTitle="with me.">
+        <p>I’m open to full-time remote roles at product-led and AI-native B2B SaaS companies. If that sounds like your team, let’s talk.</p>
+      </SectionHeading>
+      <ContactOption />
     </section>
   )
 }

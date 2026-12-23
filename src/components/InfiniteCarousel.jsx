@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import styles from './InfiniteCarousel.module.css'
 
 const InfiniteCarousel = ({ images }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -15,56 +16,28 @@ const InfiniteCarousel = ({ images }) => {
     }, [images.length]);
 
     return (
-        <div className="carousel-container mb-30" style={{ position: 'relative', overflow: 'hidden', borderRadius: '16px' }}>
-            <div
-                className="carousel-track"
-                style={{
-                    display: 'flex',
-                    transition: 'transform 0.5s ease-in-out',
-                    transform: `translateX(-${currentIndex * 100}%)`
-                }}
-            >
+        <div className={styles.carousel}>
+            <div className={styles.track} style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
                 {images.map((img, index) => (
-                    <div
-                        key={index}
-                        style={{
-                            minWidth: '100%',
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                        }}
-                    >
+                    <div key={index} className={styles.slide}>
                         <Image
-                            width={1200}
-                            height={800}
-                            sizes="100%"
-                            style={{width:"100%", height:"auto", objectFit:"contain"}}
+                            width={1920}
+                            height={1249}
+                            sizes="(max-width: 1100px) 100vw, 1100px"
                             src={img.src}
                             alt={img.alt}
                         />
                     </div>
                 ))}
             </div>
-            {/* Navigation dots */}
-            <div style={{
-                position: 'absolute',
-                bottom: '20px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                display: 'flex',
-                gap: '8px'
-            }}>
+            <div className={styles.dots}>
                 {images.map((_, index) => (
-                    <div
+                    <button
                         key={index}
-                        style={{
-                            width: '8px',
-                            height: '8px',
-                            borderRadius: '50%',
-                            backgroundColor: currentIndex === index ? '#fff' : 'rgba(255,255,255,0.5)',
-                            cursor: 'pointer',
-                            transition: 'background-color 0.3s'
-                        }}
+                        type="button"
+                        className={styles.dot}
+                        aria-label={`Show image ${index + 1}`}
+                        aria-current={currentIndex === index}
                         onClick={() => setCurrentIndex(index)}
                     />
                 ))}

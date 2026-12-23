@@ -1,49 +1,65 @@
 'use client'
 import React from 'react'
-import Link from 'next/link';
-import { RiFacebookCircleFill, RiTwitterXLine, RiLinkedinFill, RiGithubLine, RiCircleFill, RiDownloadLine } from '@remixicon/react'
-import PartnersMarquee from './partnersMarquee';
-import SlideUp from '@/utlits/animations/slideUp';
+import Image from 'next/image'
+import { motion } from 'motion/react'
+import { RiArrowDownLine, RiArrowRightLine } from '@remixicon/react'
+import RevealText from '@/components/animations/revealText'
+import Pill from '@/components/ui/pill'
+import Companies from './companies'
+import styles from './hero.module.css'
+
+const ease = [0.16, 1, 0.3, 1]
+
+// Fades a block in after the headline has started revealing
+const fadeUp = (delay, y = 16) => ({
+    initial: { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, ease, delay },
+})
 
 const Hero = () => {
     return (
-        <section id="about" className="about-area">
-            <div className="container">
-                <div className="row">
-                    {/* <!-- START ABOUT IMAGE DESIGN AREA --> */}
-                    <div className="col-lg-4">
-                        <SlideUp>
-                            <div className="about-image-part">
-                                <img src={"/images/about/profile.png"} alt="About Me" />
-                                <h2>Juan Pablo Lamas</h2>
-                                <p>Product Designer based in Montevideo, Uruguay.</p>
-                                <div className="about-social text-center">
-                                    <ul>
-                                        <li><Link href=""><RiLinkedinFill size={20} /></Link></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </SlideUp>
-                    </div>
-                    {/* <!-- / END ABOUT IMAGE DESIGN AREA -->
-                    <!-- START ABOUT TEXT DESIGN AREA --> */}
-                    <div className="col-lg-8">
-                        <SlideUp>
-                            <div className="about-content-part">
-                                <p>Hello, I’m JP</p>
-                                <h2>
-                                    I design and scale products that connect business, product thinking, and engineering execution.
-                                </h2>
-                                <p>I work at the intersection of product, engineering, and business. I design with implementation in mind, aligning teams around clear design systems that move fast, scale well, and deliver tangible results.</p>
-                            </div>
-                        </SlideUp>
-                        <SlideUp>
-                            <PartnersMarquee />
-                        </SlideUp>
-                    </div>
-                    {/* <!-- / END ABOUT TEXT DESIGN AREA --> */}
+        <section className={styles.hero} aria-label="Intro">
+            <div className={styles.top}>
+                <div className={styles.intro}>
+                    <motion.p className={styles.greeting} {...fadeUp(0)}>Hello, I’m JP</motion.p>
+
+                    <RevealText
+                        as="h1"
+                        className={styles.title}
+                        delay={0.1}
+                        segments={[
+                            { text: 'From business goals' },
+                            { text: 'to pull requests.', className: styles.titleMuted },
+                        ]}
+                    />
+
+                    <motion.p className={styles.sub} {...fadeUp(0.5)}>
+                        Product Designer with a Design Engineer’s toolkit. I translate business needs into product strategy, design end-to-end flows and systems, and contribute code alongside engineering, so what ships stays true to what was designed.
+                    </motion.p>
+
+                    <motion.div className={styles.ctas} {...fadeUp(0.6)}>
+                        <Pill href="#portfolio" icon={<RiArrowDownLine size={18} />} direction="down">See my work</Pill>
+                        <Pill href="/contact" variant="outline" icon={<RiArrowRightLine size={18} />}>Let’s talk</Pill>
+                    </motion.div>
                 </div>
+
+                {/* Cut-out portrait: sits on the companies divider line */}
+                <motion.div className={styles.photo} {...fadeUp(0.3, 48)}>
+                    <Image
+                        src="/images/jp.png"
+                        alt="Juan Pablo Lamas"
+                        width={533}
+                        height={862}
+                        sizes="(max-width: 860px) 70vw, 40vw"
+                        priority
+                    />
+                </motion.div>
             </div>
+
+            <motion.div {...fadeUp(0.85)}>
+                <Companies />
+            </motion.div>
         </section>
     )
 }

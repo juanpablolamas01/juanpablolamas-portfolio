@@ -1,47 +1,52 @@
-import { RiMailLine, RiMapPinLine, RiPhoneLine } from '@remixicon/react'
 import React from 'react'
-import SlideUp from '../../../utlits/animations/slideUp'
+import { RiArrowRightUpLine } from '@remixicon/react'
+import SlideUp from '@/components/animations/slideUp'
+import CopyEmail from '@/components/ui/copyEmail'
+import LocalTime from '@/components/localTime'
+import { site } from '@/data/site'
+import styles from './contactOption.module.css'
 
+const channels = [
+    { label: 'Email', value: site.email, href: `mailto:${site.email}` },
+    { label: 'LinkedIn', value: 'in/juanpablolamas', href: site.linkedin, external: true },
+    { label: 'Phone', value: '+598 96467184', href: 'tel:+59896467184' },
+]
+
+// Big, clickable rows — one per contact channel
 const ContactOption = () => {
     return (
-        <div className="col-lg-12">
-            <SlideUp>
-                <div className="contact-content-part">
-                    <div className="row">
-                        <div className="col-lg-4 col-md-4">
-                            <SlideUp delay={2}>
-                                <div className="single-contact">
-                                    <div className="contact-icon">
-                                        <i> <RiMapPinLine size={20} /></i>
-                                    </div>
-                                    <h2>Based in:</h2>
-                                    <p>Montevideo, Uruguay</p>
-                                </div>
-                            </SlideUp>
+        <div>
+            <ul className={styles.list}>
+                {channels.map(({ label, value, href, external }, index) => (
+                    <li key={label}>
+                        <SlideUp delay={index + 1}>
+                            <a
+                                href={href}
+                                className={styles.row}
+                                {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                            >
+                                <span className={styles.label}>{label}</span>
+                                <span className={styles.value}>{value}</span>
+                                <span className={styles.arrow} aria-hidden="true"><RiArrowRightUpLine size={28} /></span>
+                            </a>
+                        </SlideUp>
+                    </li>
+                ))}
+                <li>
+                    <SlideUp delay={4}>
+                        <div className={styles.row}>
+                            <span className={styles.label}>Based in</span>
+                            <span className={styles.value}>
+                                {site.location} <span className={styles.time}>· <LocalTime timeZone={site.timeZone} /></span>
+                            </span>
                         </div>
-                        <div className="col-lg-4 col-md-4">
-                            <SlideUp delay={3}>
-                                <div className="single-contact wow fadeInUp" data-wow-delay=".4s">
-                                    <div className="contact-icon">
-                                        <i> <RiPhoneLine size={20} /></i>
-                                    </div>
-                                    <h2>contact number:</h2>
-                                    <p>+598 96467184</p>
-                                </div>
-                            </SlideUp>
-                        </div>
-                        <div className="col-lg-4 col-md-4">
-                            <SlideUp delay={4}>
-                                <div className="single-contact wow fadeInUp" data-wow-delay=".6s">
-                                    <div className="contact-icon">
-                                        <i> <RiMailLine size={20} /></i>
-                                    </div>
-                                    <h2>Email:</h2>
-                                    <p>juanpablolamas01@gmail.com</p>
-                                </div>
-                            </SlideUp>
-                        </div>
-                    </div>
+                    </SlideUp>
+                </li>
+            </ul>
+            <SlideUp delay={5}>
+                <div className={styles.copy}>
+                    <span>Prefer to copy it?</span>
+                    <CopyEmail />
                 </div>
             </SlideUp>
         </div>
