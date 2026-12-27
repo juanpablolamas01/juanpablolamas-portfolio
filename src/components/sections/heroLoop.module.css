@@ -1,0 +1,340 @@
+/*
+ * Hero product-loop orbit.
+ * Isometric blocks, hairline strokes, construction guides and small boxed labels;
+ * the accent color is reserved for the travelling signal and whatever it lights up.
+ * Animations use transform and opacity (plus a one-off stroke draw for the orbit).
+ */
+
+.stage {
+    --cycle: 14.4s;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    position: relative;
+    width: 100%;
+}
+
+/* Faint dot grid behind the piece, fading out towards the edges (static layer) */
+.stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 70%);
+    pointer-events: none;
+}
+
+.svg {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-sans);
+}
+
+.mobile {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    .desktop {
+        display: none;
+    }
+
+    .mobile {
+        display: block;
+    }
+}
+
+.stage[data-paused] * {
+    animation-play-state: paused !important;
+}
+
+/* ---------- lines ---------- */
+
+.guides line,
+.guides circle {
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: 1;
+}
+
+.orbit {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .5;
+    stroke-width: 1;
+}
+
+.chevron {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .7;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.spoke {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .32;
+    stroke-width: 1;
+}
+
+.spokeArrow {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .45;
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.leader {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .45;
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+}
+
+.coreOrbit {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-opacity: .35;
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 60s linear infinite;
+}
+
+/* ---------- blocks ---------- */
+
+.faceTop { fill: #fff; }
+.faceLeft { fill: #F4F5F9; }
+.faceRight { fill: #E6E9F0; }
+
+.edge,
+.coreEdge,
+.accentEdge {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .6;
+    stroke-width: 1;
+    stroke-linejoin: round;
+}
+
+.hiddenEdge {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .28;
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+}
+
+.accentTop { fill: var(--color-accent); fill-opacity: .06; }
+.accentLeft { fill: var(--color-accent); fill-opacity: .12; }
+.accentRight { fill: var(--color-accent); fill-opacity: .2; }
+
+.accentEdge,
+.coreEdge {
+    stroke: var(--color-accent);
+    stroke-opacity: .9;
+}
+
+.coreTop { fill: #fff; fill-opacity: .9; }
+.coreLeft { fill: var(--color-accent); fill-opacity: .14; }
+.coreRight { fill: var(--color-accent); fill-opacity: .26; }
+
+/* ---------- labels ---------- */
+
+.tag {
+    fill: var(--color-bg);
+    stroke: var(--color-text-muted);
+    stroke-opacity: .55;
+    stroke-width: 1;
+}
+
+.tagActive {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+}
+
+.tagSquare {
+    fill: var(--color-text-muted);
+    fill-opacity: .55;
+}
+
+.tagIndex {
+    font-family: var(--mono);
+    fill: var(--color-text-muted);
+}
+
+.tagText {
+    font-weight: 500;
+    letter-spacing: -.01em;
+    fill: var(--color-text);
+}
+
+.accentFill {
+    fill: var(--color-accent);
+}
+
+/* ---------- signal ---------- */
+
+.signal {
+    fill: var(--color-accent);
+}
+
+.signalHalo {
+    fill: var(--color-accent);
+    fill-opacity: .16;
+}
+
+.spark {
+    fill: var(--color-accent);
+}
+
+/* ---------- ambient motion ---------- */
+
+.float {
+    animation: float 6s ease-in-out infinite alternate;
+}
+
+.breathe {
+    animation-name: introFade, breathe;
+    animation-duration: 1.2s, 6s;
+    animation-timing-function: var(--ease), ease-in-out;
+    animation-iteration-count: 1, infinite;
+    animation-direction: normal, alternate;
+    animation-fill-mode: both, none;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
+@keyframes breathe { from { opacity: 1; } to { opacity: .6; } }
+
+/* ---------- intro: the orbit assembles once ---------- */
+
+.introFade,
+.introScaleX,
+.introScaleY,
+.introSpoke,
+.introDraw,
+.introCore,
+.introFromCore {
+    animation-duration: .9s;
+    animation-timing-function: var(--ease);
+    animation-fill-mode: both;
+}
+
+.introFade { animation-name: introFade; }
+.introScaleX { animation-name: introScaleX; animation-duration: 1.4s; }
+.introScaleY { animation-name: introScaleY; animation-duration: 1.4s; }
+.introSpoke { animation-name: introScale; animation-duration: .8s; }
+
+.introDraw {
+    animation-name: introDraw;
+    animation-duration: 1.6s;
+    stroke-dasharray: 1;
+}
+
+.introCore {
+    animation-name: introPop;
+    animation-duration: 1.1s;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* blocks slide out of the core into their place on the orbit */
+.introFromCore {
+    animation-name: introFromCore;
+    animation-duration: 1.2s;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes introFade { from { opacity: 0; } }
+@keyframes introScaleX { from { transform: scaleX(0); } }
+@keyframes introScaleY { from { transform: scaleY(0); } }
+@keyframes introScale { from { transform: scale(0); } }
+@keyframes introDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes introPop { from { opacity: 0; transform: scale(.6); } }
+@keyframes introFromCore {
+    from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.3); }
+    40% { opacity: 1; }
+}
+
+/* ---------- loop: one shared clock (--cycle), offset per block via animation-delay ---------- */
+
+.loop {
+    animation-duration: var(--cycle);
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+}
+
+/*
+ * Each block gets 1/6 of the cycle (2.4s): the signal rests on it for 45% (1.08s),
+ * then eases to the next one.
+ */
+.orbitSpin {
+    animation-name: orbitSpin;
+    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+}
+
+.orbitCounter {
+    animation-name: orbitCounter;
+    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes orbitSpin {
+    0%, 7.5% { transform: rotate(0deg); }
+    16.667%, 24.167% { transform: rotate(60deg); }
+    33.333%, 40.833% { transform: rotate(120deg); }
+    50%, 57.5% { transform: rotate(180deg); }
+    66.667%, 74.167% { transform: rotate(240deg); }
+    83.333%, 90.833% { transform: rotate(300deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounter {
+    0%, 7.5% { transform: rotate(0deg); }
+    16.667%, 24.167% { transform: rotate(-60deg); }
+    33.333%, 40.833% { transform: rotate(-120deg); }
+    50%, 57.5% { transform: rotate(-180deg); }
+    66.667%, 74.167% { transform: rotate(-240deg); }
+    83.333%, 90.833% { transform: rotate(-300deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+/* block + label light up while the signal rests on them (starts 0.25s before arrival) */
+.glow { animation-name: glow; }
+.lift { animation-name: lift; }
+
+@keyframes glow {
+    0% { opacity: 0; }
+    3%, 9% { opacity: 1; }
+    14%, 100% { opacity: 0; }
+}
+
+@keyframes lift {
+    0% { transform: none; }
+    3%, 9% { transform: translateY(-6px); }
+    14%, 100% { transform: none; }
+}
+
+/* a spark runs from the core out to the active block */
+.spark { animation-name: spark; }
+
+@keyframes spark {
+    0% { opacity: 0; transform: translate(0, 0); }
+    1% { opacity: 1; }
+    6% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+    7.5%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}

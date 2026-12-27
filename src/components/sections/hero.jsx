@@ -6,6 +6,7 @@ import { RiArrowDownLine, RiArrowRightLine } from '@remixicon/react'
 import RevealText from '@/components/animations/revealText'
 import Pill from '@/components/ui/pill'
 import Companies from './companies'
+import HeroLoop from './heroLoop'
 import styles from './hero.module.css'
 
 const ease = [0.16, 1, 0.3, 1]
@@ -22,7 +23,13 @@ const Hero = () => {
         <section className={styles.hero} aria-label="Intro">
             <div className={styles.top}>
                 <div className={styles.intro}>
-                    <motion.p className={styles.greeting} {...fadeUp(0)}>Hello, I’m JP</motion.p>
+                    <motion.p className={styles.greeting} {...fadeUp(0)}>
+                        {/* Cut-out portrait, head and shoulders */}
+                        <span className={styles.avatar}>
+                            <Image src="/images/jp.png" alt="Juan Pablo Lamas" width={533} height={862} sizes="96px" priority />
+                        </span>
+                        Hello, I’m JP
+                    </motion.p>
 
                     <RevealText
                         as="h1"
@@ -44,17 +51,8 @@ const Hero = () => {
                     </motion.div>
                 </div>
 
-                {/* Cut-out portrait: sits on the companies divider line */}
-                <motion.div className={styles.photo} {...fadeUp(0.3, 48)}>
-                    <Image
-                        src="/images/jp.png"
-                        alt="Juan Pablo Lamas"
-                        width={533}
-                        height={862}
-                        sizes="(max-width: 860px) 70vw, 40vw"
-                        priority
-                    />
-                </motion.div>
+                {/* Product loop: goal → strategy → flows → AI behavior → PR → shipped */}
+                <HeroLoop className={styles.visual} />
             </div>
 
             <motion.div {...fadeUp(0.85)}>
