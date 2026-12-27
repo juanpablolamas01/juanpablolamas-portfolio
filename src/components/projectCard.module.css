@@ -1,13 +1,37 @@
+/*
+ * Card surface: a faint cool tint of the palette (bg-alt mixed into bg),
+ * deepening to the full bg-alt on hover. No new colors.
+ */
 .card {
-    display: block;
+    --card-pad: clamp(10px, 1vw, 14px);
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: var(--card-pad);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--color-bg-alt) 60%, var(--color-bg));
     color: var(--color-text);
     text-decoration: none;
+    transition: background-color .5s var(--ease);
 }
 
+.card:hover {
+    background: var(--color-bg-alt);
+}
+
+.card:focus-visible {
+    border-radius: var(--radius);
+}
+
+/* Fixed aspect ratio so every card's text block starts at the same line */
 .media {
     position: relative;
+    aspect-ratio: 1920 / 1249;
     overflow: hidden;
-    border-radius: var(--radius);
+    /* Inner radius follows the outer one, minus the inset */
+    border-radius: calc(var(--radius) - var(--card-pad));
     background: var(--color-bg-alt);
     /* Safari: keep the radius clip while the image scales */
     isolation: isolate;
@@ -15,7 +39,8 @@
 
 .image {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     transition: transform 1.2s var(--ease);
 }
 
@@ -45,8 +70,13 @@
     opacity: 1;
 }
 
+/* Grows to fill the card so the category tag sits on the same bottom line */
 .body {
-    padding-top: 22px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px clamp(10px, 1.4vw, 22px) clamp(14px, 1.4vw, 22px);
 }
 
 .meta {
@@ -74,6 +104,7 @@
 
 .tag {
     display: inline-flex;
+    margin-top: auto;
     align-items: center;
     height: 28px;
     padding: 0 12px;

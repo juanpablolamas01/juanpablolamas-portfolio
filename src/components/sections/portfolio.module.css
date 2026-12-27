@@ -5,15 +5,15 @@
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(48px, 7vh, 88px) clamp(20px, 2.5vw, 40px);
+    gap: clamp(16px, 1.6vw, 24px);
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-/* Every other card drops a bit for a staggered, editorial rhythm */
-.grid > li:nth-child(even) {
-    margin-top: clamp(0px, 8vw, 120px);
+/* Items stretch to the row height so cards in a row match */
+.grid > li {
+    display: flex;
 }
 
 /* ---------- category filter (Works page) ---------- */
@@ -65,9 +65,5 @@
 @media (max-width: 860px) {
     .grid {
         grid-template-columns: 1fr;
-    }
-
-    .grid > li:nth-child(even) {
-        margin-top: 0;
     }
 }
