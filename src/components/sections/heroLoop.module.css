@@ -1,20 +1,19 @@
 /*
- * Hero product-loop orbit.
- * Isometric shapes, hairline strokes, construction guides and small boxed labels;
- * the accent color is reserved for the travelling signal, the JP cursor and whatever
- * they light up. Animations use transform and opacity (plus a one-off orbit draw).
+ * Hero journey: a conductor line filmed by a panning camera.
+ * Isometric illustrations, hairline strokes and small boxed captions; the accent color
+ * is reserved for the step in frame and the cursor. Animations use transform and opacity
+ * (plus a short stroke draw for the chosen strategy route).
  */
 
 .stage {
-    --cycle: 14.4s;
-    --step: 2.4s;
+    --cycle: 14.7s;
     --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     --edge: color-mix(in srgb, var(--color-text-muted) 55%, var(--color-bg));
     position: relative;
     width: 100%;
 }
 
-/* Very faint dot grid behind the piece, fading out quickly (static layer) */
+/* Very faint dot grid behind the frame (static layer) */
 .stage::before {
     content: "";
     position: absolute;
@@ -22,17 +21,19 @@
     background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1.2px);
     background-size: 16px 16px;
     opacity: .5;
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 58%);
-    mask-image: radial-gradient(ellipse at center, #000 15%, transparent 58%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 55%);
+    mask-image: radial-gradient(ellipse at center, #000 10%, transparent 55%);
     pointer-events: none;
 }
 
+/* the strip fades out at both edges, so steps slide in and out of frame */
 .svg {
     position: relative;
     width: 100%;
     height: auto;
-    overflow: visible;
     font-family: var(--font-sans);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
 
 .mobile {
@@ -53,92 +54,50 @@
     animation-play-state: paused !important;
 }
 
-/* ---------- lines ---------- */
+/* ---------- frame & line ---------- */
 
 .guides line {
-    fill: none;
     stroke: var(--color-border);
-    stroke-opacity: .7;
-    stroke-width: 1;
-}
-
-.outerRing {
-    fill: none;
-    stroke: var(--color-border);
-    stroke-opacity: .45;
-    stroke-width: 1;
-}
-
-.orbit {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: .55;
-    stroke-width: 1;
-}
-
-.chevron {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: .7;
-    stroke-width: 1;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.spoke {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: .28;
-    stroke-width: 1;
-}
-
-.spokeArrow {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: .4;
-    stroke-width: 1;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.leader {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: .45;
-    stroke-width: 1;
-    stroke-dasharray: 2 2;
-}
-
-.coreOrbit {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-opacity: .35;
-    stroke-width: 1;
-    stroke-dasharray: 3 4;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: spin 60s linear infinite;
-}
-
-.aiRing {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-opacity: .45;
     stroke-width: 1;
     stroke-dasharray: 2 3;
 }
 
-/* ---------- shapes: base, accent (active overlay) and core tones ---------- */
+.brackets {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .45;
+    stroke-width: 1;
+}
+
+.guideLine {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .35;
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+}
+
+.conductor {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .75;
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation-duration: var(--cycle);
+    animation-iteration-count: infinite;
+    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+    animation-fill-mode: both;
+}
+
+/* ---------- shapes: base and accent (step in frame) tones ---------- */
 
 .baseTop,
 .baseLeft,
 .baseRight,
 .accentTop,
 .accentLeft,
-.accentRight,
-.coreTop,
-.coreLeft,
-.coreRight {
+.accentRight {
     stroke: var(--edge);
     stroke-width: 1;
     stroke-linejoin: round;
@@ -150,10 +109,7 @@
 
 .accentTop,
 .accentLeft,
-.accentRight,
-.coreTop,
-.coreLeft,
-.coreRight {
+.accentRight {
     stroke: var(--color-accent);
 }
 
@@ -161,28 +117,53 @@
 .accentLeft { fill: var(--color-accent); fill-opacity: .13; }
 .accentRight { fill: var(--color-accent); fill-opacity: .22; }
 
-.coreTop { fill: #fff; fill-opacity: .9; }
-.coreLeft { fill: var(--color-accent); fill-opacity: .14; }
-.coreRight { fill: var(--color-accent); fill-opacity: .26; }
-
 .baseLine,
 .accentLine,
-.baseDash,
-.accentDash {
+.basePole,
+.accentPole,
+.baseLink,
+.accentLink,
+.baseGlyph,
+.accentGlyph {
     fill: none;
     stroke: var(--edge);
     stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .accentLine,
-.accentDash {
+.accentPole,
+.accentLink,
+.accentGlyph {
     stroke: var(--color-accent);
 }
 
-.baseDash,
-.accentDash {
+.baseLink,
+.accentLink {
     stroke-dasharray: 2 2;
 }
+
+.baseGlyph,
+.accentGlyph {
+    stroke-width: 1.6;
+}
+
+.baseGlyph {
+    stroke: var(--color-text-muted);
+}
+
+.baseFlag,
+.accentFlag {
+    stroke-linejoin: round;
+    stroke-width: 1;
+}
+
+.baseFlag { fill: #fff; stroke: var(--edge); }
+.accentFlag { fill: var(--color-accent); stroke: var(--color-accent); }
+
+.basePin { fill: #fff; stroke: var(--edge); stroke-width: 1; }
+.accentPin { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 1; }
 
 .hiddenEdge {
     fill: none;
@@ -192,17 +173,46 @@
     stroke-dasharray: 2 2;
 }
 
-.shadow {
-    fill: var(--color-text);
-    fill-opacity: .06;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation-name: shadow;
+.route {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-opacity: .55;
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+    stroke-linejoin: round;
 }
 
-/* ---------- AI fork ---------- */
+.routeEnd,
+.routeStart {
+    fill: #fff;
+    stroke: var(--edge);
+    stroke-width: 1;
+}
 
-.forkPath {
+.routeChosen {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+}
+
+.aiRing {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-opacity: .35;
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+}
+
+.pins {
+    fill: none;
+    stroke: var(--edge);
+    stroke-width: 1;
+}
+
+.ray {
     fill: none;
     stroke: var(--color-text-muted);
     stroke-opacity: .6;
@@ -210,19 +220,19 @@
     stroke-dasharray: 2 2;
 }
 
-.forkPathChosen {
+.rayChosen {
     fill: none;
     stroke: var(--color-accent);
-    stroke-width: 1.2;
+    stroke-width: 1.3;
 }
 
-.forkEnd {
-    fill: var(--color-bg);
-    stroke: var(--color-text-muted);
+.rayEnd {
+    fill: #fff;
+    stroke: var(--edge);
     stroke-width: 1;
 }
 
-/* ---------- labels ---------- */
+/* ---------- captions ---------- */
 
 .tag {
     fill: var(--color-bg);
@@ -253,138 +263,31 @@
     fill: var(--color-text);
 }
 
-.accentFill {
-    fill: var(--color-accent);
+.accentFill { fill: var(--color-accent); }
+
+.accentStroke {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
 }
 
-/* ---------- signal + cursor ---------- */
-
-.signal,
-.spark {
-    fill: var(--color-accent);
-}
-
-.signalHalo {
-    fill: var(--color-accent);
-    fill-opacity: .16;
-}
+/* ---------- cursor ---------- */
 
 .cursor {
     fill: var(--color-accent);
     stroke: #fff;
-    stroke-width: 1;
+    stroke-width: 1.2;
     stroke-linejoin: round;
 }
 
-.cursorName {
-    font-size: 7px;
-    font-weight: 600;
-    text-anchor: middle;
-    fill: #fff;
-}
-
 .ripple {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-width: 1;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ripple var(--step) ease-out infinite both;
-}
-
-/* rides beside the signal, then lands on the stage while the signal rests there */
-.hop {
-    animation: hop var(--step) cubic-bezier(.65, 0, .35, 1) infinite both;
-}
-
-@keyframes hop {
-    0% { transform: translate(6px, 4px); }
-    14%, 40% { transform: translate(var(--landX), var(--landY)); }
-    54%, 100% { transform: translate(6px, 4px); }
-}
-
-@keyframes ripple {
-    0%, 14% { opacity: 0; transform: scale(.3); }
-    16% { opacity: .8; transform: scale(.3); }
-    36%, 100% { opacity: 0; transform: scale(1.8); }
-}
-
-/* ---------- ambient motion ---------- */
-
-.float {
-    animation: float 6s ease-in-out infinite alternate;
-}
-
-.satellite {
-    animation: spin 7s linear infinite;
-}
-
-.breathe {
-    animation-name: introFade, breathe;
-    animation-duration: .9s, 6s;
-    animation-timing-function: var(--ease), ease-in-out;
-    animation-iteration-count: 1, infinite;
-    animation-direction: normal, alternate;
-    animation-fill-mode: both, none;
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes float { from { transform: translateY(2px); } to { transform: translateY(-4px); } }
-@keyframes breathe { from { opacity: 1; } to { opacity: .6; } }
-
-/* ---------- intro: resolves to the full composition in ~1.5s ---------- */
-
-.introFade,
-.introScaleX,
-.introScaleY,
-.introSpoke,
-.introDraw,
-.introCore,
-.introFromCore {
-    animation-duration: .6s;
-    animation-timing-function: var(--ease);
-    animation-fill-mode: both;
-}
-
-.introFade { animation-name: introFade; }
-.introScaleX { animation-name: introScaleX; animation-duration: 1s; }
-.introScaleY { animation-name: introScaleY; animation-duration: 1s; }
-.introSpoke { animation-name: introScale; }
-
-.introDraw {
-    animation-name: introDraw;
-    animation-duration: 1s;
-    stroke-dasharray: 1;
-}
-
-.introCore {
-    animation-name: introPop;
-    animation-duration: .9s;
     transform-box: fill-box;
     transform-origin: center;
 }
 
-/* stages slide out of the core into their place on the orbit */
-.introFromCore {
-    animation-name: introFromCore;
-    animation-duration: .9s;
-    transform-box: fill-box;
-    transform-origin: center;
-}
+/* ---------- timeline: one shared clock (--cycle) ---------- */
 
-@keyframes introFade { from { opacity: 0; } }
-@keyframes introScaleX { from { transform: scaleX(0); } }
-@keyframes introScaleY { from { transform: scaleY(0); } }
-@keyframes introScale { from { transform: scale(0); } }
-@keyframes introDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes introPop { from { opacity: 0; transform: scale(.6); } }
-@keyframes introFromCore {
-    from { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.3); }
-    40% { opacity: 1; }
-}
-
-/* ---------- loop: one shared clock (--cycle), offset per stage via animation-delay ---------- */
-
+/* Per-step moments share these keyframes and are offset by animation-delay (k × 2.3s) */
 .loop {
     animation-duration: var(--cycle);
     animation-iteration-count: infinite;
@@ -392,69 +295,81 @@
     animation-timing-function: ease-in-out;
 }
 
-/*
- * Each stage gets 1/6 of the cycle (2.4s): the signal rests on it for 45% (1.08s),
- * then eases to the next one. Riders counter-rotate around their own point.
- */
-.orbitSpin,
-.orbitCounter {
-    animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+/* Scene-level tracks run from 0s and spell out the whole cycle in their keyframes */
+.pan,
+.reset,
+.pointer,
+.ripple,
+.activeLast,
+.rise,
+.shipGlow {
+    animation-duration: var(--cycle);
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
 }
 
-.orbitSpin { animation-name: orbitSpin; }
-.orbitCounter { animation-name: orbitCounter; }
+.pan { animation-name: pan; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.reset { animation-name: reset; animation-timing-function: ease-in-out; }
+.pointer { animation-name: pointer; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.ripple { animation-name: ripple; animation-timing-function: ease-out; }
+.activeLast { animation-name: activeLast; animation-timing-function: ease-in-out; }
+.rise { animation-name: rise; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 
-@keyframes orbitSpin {
-    0%, 7.5% { transform: rotate(0deg); }
-    16.667%, 24.167% { transform: rotate(60deg); }
-    33.333%, 40.833% { transform: rotate(120deg); }
-    50%, 57.5% { transform: rotate(180deg); }
-    66.667%, 74.167% { transform: rotate(240deg); }
-    83.333%, 90.833% { transform: rotate(300deg); }
-    100% { transform: rotate(360deg); }
+.shipGlow {
+    animation-name: shipGlow;
+    animation-timing-function: ease-out;
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
-@keyframes orbitCounter {
-    0%, 7.5% { transform: rotate(0deg); }
-    16.667%, 24.167% { transform: rotate(-60deg); }
-    33.333%, 40.833% { transform: rotate(-120deg); }
-    50%, 57.5% { transform: rotate(-180deg); }
-    66.667%, 74.167% { transform: rotate(-240deg); }
-    83.333%, 90.833% { transform: rotate(-300deg); }
-    100% { transform: rotate(-360deg); }
-}
-
-/* stage + label light up while the signal rests on them (starts 0.25s before arrival) */
-.glow { animation-name: glow; }
+.active { animation-name: active; }
 .lift { animation-name: lift; }
-.rise { animation-name: rise; }
 
-@keyframes glow {
+@keyframes active {
     0% { opacity: 0; }
-    3%, 9% { opacity: 1; }
-    14%, 100% { opacity: 0; }
+    2.7%, 10.2% { opacity: 1; }
+    13.6%, 100% { opacity: 0; }
 }
 
 @keyframes lift {
     0% { transform: none; }
-    3%, 9% { transform: translateY(-6px); }
-    14%, 100% { transform: none; }
+    2.7%, 10.2% { transform: translateY(-5px); }
+    13.6%, 100% { transform: none; }
 }
 
-/* shipped rises higher, and its floor shadow shrinks */
-@keyframes rise {
-    0% { transform: none; }
-    4%, 9% { transform: translateY(-14px); }
-    15%, 100% { transform: none; }
+/* goal: a ping ripples out of the target */
+.ping {
+    animation-name: ping;
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
-@keyframes shadow {
-    0% { transform: none; opacity: 1; }
-    4%, 9% { transform: scale(.7); opacity: .5; }
-    15%, 100% { transform: none; opacity: 1; }
+@keyframes ping {
+    0% { opacity: .8; transform: scale(.7); }
+    6%, 100% { opacity: 0; transform: scale(1.7); }
 }
 
-/* AI behavior: two paths grow out, one is chosen, the other fades */
+/* strategy: the chosen route draws in */
+.draw { animation-name: draw; }
+
+@keyframes draw {
+    0% { opacity: 1; stroke-dashoffset: 1; }
+    5% { stroke-dashoffset: 0; }
+    10.2% { opacity: 1; stroke-dashoffset: 0; }
+    13.6%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+/* flows: a dot runs along each link */
+.travel { animation-name: travel; }
+
+@keyframes travel {
+    0% { opacity: 0; transform: translate(0, 0); }
+    .7% { opacity: 1; }
+    3.5% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+    4.5%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+
+/* AI behavior: two rays grow, one is chosen, the other fades */
 .forkGrow { animation-name: forkGrow; }
 .forkReject { animation-name: forkReject; }
 .forkChosen { animation-name: forkChosen; }
@@ -462,27 +377,141 @@
 @keyframes forkGrow {
     0% { opacity: 1; transform: scale(0); }
     4% { transform: scale(1); }
-    13% { opacity: 1; transform: scale(1); }
-    16%, 100% { opacity: 0; transform: scale(1); }
+    10.2% { opacity: 1; transform: scale(1); }
+    13.6%, 100% { opacity: 0; transform: scale(1); }
 }
 
 @keyframes forkReject {
-    0%, 5% { opacity: 1; }
-    8%, 100% { opacity: .15; }
+    0%, 4% { opacity: 1; }
+    6%, 100% { opacity: .15; }
 }
 
 @keyframes forkChosen {
-    0%, 5% { opacity: 0; }
-    7%, 13% { opacity: 1; }
-    16%, 100% { opacity: 0; }
+    0%, 4% { opacity: 0; }
+    6%, 10.2% { opacity: 1; }
+    13.6%, 100% { opacity: 0; }
 }
 
-/* a spark runs from the core out to the active stage */
-.spark { animation-name: spark; }
+/* shipped: sparks drift up from the product */
+.particle { animation-name: particle; }
 
-@keyframes spark {
-    0% { opacity: 0; transform: translate(0, 0); }
-    1% { opacity: 1; }
-    6% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
-    7.5%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+@keyframes particle {
+    0% { opacity: 0; transform: translateY(0); }
+    1% { opacity: .9; }
+    8%, 100% { opacity: 0; transform: translateY(-26px); }
+}
+
+.introFade {
+    animation: introFade .6s var(--ease) both;
+}
+
+@keyframes introFade { from { opacity: 0; } }
+
+/* ---------- generated timeline (cycle 14.7s = 6 steps × 2.3s + 0.9s fade back) ---------- */
+
+@keyframes pan {
+    0.000% { transform: translateX(0); }
+    8.844% { transform: translateX(calc(var(--sp) * -0)); }
+    15.646% { transform: translateX(calc(var(--sp) * -1)); }
+    24.490% { transform: translateX(calc(var(--sp) * -1)); }
+    31.293% { transform: translateX(calc(var(--sp) * -2)); }
+    40.136% { transform: translateX(calc(var(--sp) * -2)); }
+    46.939% { transform: translateX(calc(var(--sp) * -3)); }
+    55.782% { transform: translateX(calc(var(--sp) * -3)); }
+    62.585% { transform: translateX(calc(var(--sp) * -4)); }
+    71.429% { transform: translateX(calc(var(--sp) * -4)); }
+    78.231% { transform: translateX(calc(var(--sp) * -5)); }
+    100.000% { transform: translateX(calc(var(--sp) * -5)); }
+}
+
+@keyframes reset {
+    0% { opacity: 0; }
+    2.381%, 94.898% { opacity: 1; }
+    97.619%, 100% { opacity: 0; }
+}
+
+@keyframes pointer {
+    0.000% { transform: translate(0, 0); }
+    5.442% { transform: translate(0, 0); }
+    8.844% { transform: translate(var(--lx), var(--ly)); }
+    15.646% { transform: translate(0, 0); }
+    21.088% { transform: translate(0, 0); }
+    24.490% { transform: translate(var(--lx), var(--ly)); }
+    31.293% { transform: translate(0, 0); }
+    36.735% { transform: translate(0, 0); }
+    40.136% { transform: translate(var(--lx), var(--ly)); }
+    46.939% { transform: translate(0, 0); }
+    52.381% { transform: translate(0, 0); }
+    55.782% { transform: translate(var(--lx), var(--ly)); }
+    62.585% { transform: translate(0, 0); }
+    68.027% { transform: translate(0, 0); }
+    71.429% { transform: translate(var(--lx), var(--ly)); }
+    78.231% { transform: translate(0, 0); }
+    100.000% { transform: translate(0, 0); }
+}
+
+@keyframes ripple {
+    0% { opacity: 0; transform: scale(.3); }
+    0.408% { opacity: 0; transform: scale(.3); }
+    0.544% { opacity: .8; transform: scale(.3); }
+    4.286% { opacity: 0; transform: scale(1.9); }
+    16.054% { opacity: 0; transform: scale(.3); }
+    16.190% { opacity: .8; transform: scale(.3); }
+    19.932% { opacity: 0; transform: scale(1.9); }
+    31.701% { opacity: 0; transform: scale(.3); }
+    31.837% { opacity: .8; transform: scale(.3); }
+    35.578% { opacity: 0; transform: scale(1.9); }
+    47.347% { opacity: 0; transform: scale(.3); }
+    47.483% { opacity: .8; transform: scale(.3); }
+    51.224% { opacity: 0; transform: scale(1.9); }
+    62.993% { opacity: 0; transform: scale(.3); }
+    63.129% { opacity: .8; transform: scale(.3); }
+    66.871% { opacity: 0; transform: scale(1.9); }
+    78.639% { opacity: 0; transform: scale(.3); }
+    78.776% { opacity: .8; transform: scale(.3); }
+    82.517% { opacity: 0; transform: scale(1.9); }
+    100% { opacity: 0; transform: scale(1.9); }
+}
+
+@keyframes segment0 {
+    0%, 5.442% { transform: scaleX(0); }
+    9.524%, 100% { transform: scaleX(1); }
+}
+.segment0 { animation-name: segment0; }
+
+@keyframes segment1 {
+    0%, 21.088% { transform: scaleX(0); }
+    25.170%, 100% { transform: scaleX(1); }
+}
+.segment1 { animation-name: segment1; }
+
+@keyframes segment2 {
+    0%, 36.735% { transform: scaleX(0); }
+    40.816%, 100% { transform: scaleX(1); }
+}
+.segment2 { animation-name: segment2; }
+
+@keyframes segment3 {
+    0%, 52.381% { transform: scaleX(0); }
+    56.463%, 100% { transform: scaleX(1); }
+}
+.segment3 { animation-name: segment3; }
+
+@keyframes segment4 {
+    0%, 68.027% { transform: scaleX(0); }
+    72.109%, 100% { transform: scaleX(1); }
+}
+.segment4 { animation-name: segment4; }
+
+@keyframes activeLast {
+    0%, 77.551% { opacity: 0; }
+    80.612%, 100% { opacity: 1; }
+}
+@keyframes rise {
+    0%, 78.912% { transform: none; }
+    84.354%, 100% { transform: translateY(-12px); }
+}
+@keyframes shipGlow {
+    0%, 78.231% { opacity: 0; transform: scale(.6); }
+    84.354%, 100% { opacity: 1; transform: scale(1); }
 }
