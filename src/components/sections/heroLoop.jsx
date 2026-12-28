@@ -5,9 +5,9 @@ import s from './heroLoop.module.css'
 /*
  * Hero visual: the product journey as a conductor line, filmed by a panning camera.
  * Six isometric illustrations sit along one line (goal → strategy → flows & systems →
- * AI behavior → code → shipped). Each step lights up when it is centred, the line draws
- * out to the right, and the camera pans to the next step while a cursor rides along and
- * clicks it. After the shipped payoff the scene fades and starts again from the goal.
+ * AI behavior → code → shipped). Each step lights up with a soft pulse when it is centred,
+ * the line draws out to the right, and the camera pans to the next step. After the shipped
+ * payoff the scene fades and starts again from the goal.
  *
  * Everything runs on one CSS clock (--cycle). The timeline lives in heroLoop.module.css:
  * keep STEP / CYCLE here in sync with it. JS only pauses the animations off-screen.
@@ -226,10 +226,6 @@ const Scene = ({ variant }) => {
     const last = STEPS.length - 1
     const captionY = r1(L.cy + 1.35 * u + 24)
 
-    // cursor: clicks the step a little above its centre, then rides the line halfway to the next one
-    const click = [r1(L.cx + 0.35 * u), r1(L.cy - 1.05 * u)]
-    const lead = [r1(sp / 2 - 0.35 * u), r1(1.05 * u + 2)]
-
     const renderStep = (label, k) => {
         const Art = ILLUSTRATIONS[k]
         const isLast = k === last
@@ -241,6 +237,8 @@ const Scene = ({ variant }) => {
             <g key={k} transform={`translate(${x} 0)`}>
                 <g transform={`translate(0 ${L.cy})`}>
                     {isLast && <ellipse className={s.shipGlow} cx="0" cy={r1(-0.25 * u)} rx={r1(2.1 * u)} ry={r1(1.2 * u)} fill={`url(#${id('glow')})`} />}
+                    {/* arrival: a soft ring pulses out on the floor as the step lands in frame */}
+                    <FlatRing r={1.55 * u} className={cx(s.loop, s.arrive)} style={at(k, 0.05)} />
                     <g className={liftClass} style={activeStyle}>
                         {!isLast && <ellipse className={activeClass} style={activeStyle} cx="0" cy={r1(-0.6 * u)} rx={r1(2 * u)} ry={r1(1.5 * u)} fill={`url(#${id('glow')})`} />}
                         <Art u={u} tone="base" />
@@ -336,14 +334,6 @@ const Scene = ({ variant }) => {
                         <path key={k} className={cx(s.conductor, s[`segment${k}`])} d={`M${L.cx + k * sp} ${L.cy}H${L.cx + (k + 1) * sp}`} />
                     ))}
                     {STEPS.map(renderStep)}
-                </g>
-
-                {/* cursor: rides with the camera and clicks each step as it arrives */}
-                <g transform={`translate(${click[0]} ${click[1]})`}>
-                    <g className={s.pointer} style={{ '--lx': `${lead[0]}px`, '--ly': `${lead[1]}px` }}>
-                        <circle className={cx(s.ripple, s.accentStroke)} r="7" />
-                        <path className={s.cursor} d="M0 0L0 15.5L4.3 11.6L7.1 17.9L9.9 16.7L7.1 10.5L12.6 10.5Z" />
-                    </g>
                 </g>
             </g>
         </svg>
