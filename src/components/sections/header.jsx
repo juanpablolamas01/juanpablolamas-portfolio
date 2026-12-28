@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
-import { RiArrowDownLine, RiLinkedinFill } from '@remixicon/react'
 import { menuList } from '@/data/menu'
 import { site } from '@/data/site'
 import LocalTime from '@/components/localTime'
@@ -57,15 +56,8 @@ const Header = () => {
 
                 <div className={styles.meta}>
                     <p className={styles.location}>
-                        <span className={styles.dot} aria-hidden="true" />
                         Based in {site.city} <span aria-hidden="true">·</span> <LocalTime timeZone={site.timeZone} className={styles.time} />
                     </p>
-                    <a href={site.cv} download className={styles.cv}>
-                        CV <RiArrowDownLine size={16} aria-hidden="true" />
-                    </a>
-                    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={styles.icon} aria-label="LinkedIn">
-                        <RiLinkedinFill size={18} />
-                    </a>
                 </div>
 
                 <button
@@ -111,17 +103,8 @@ const Header = () => {
                             transition={{ duration: 0.6, ease, delay: 0.2 }}
                         >
                             <p className={styles.location}>
-                                <span className={styles.dot} aria-hidden="true" />
                                 Based in {site.city} <span aria-hidden="true">·</span> <LocalTime timeZone={site.timeZone} className={styles.time} />
                             </p>
-                            <div className={styles.panelActions}>
-                                <a href={site.cv} download className={styles.cv}>
-                                    Download CV <RiArrowDownLine size={16} aria-hidden="true" />
-                                </a>
-                                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={styles.cv}>
-                                    LinkedIn <RiLinkedinFill size={16} aria-hidden="true" />
-                                </a>
-                            </div>
                         </motion.div>
                     </motion.div>
                 )}

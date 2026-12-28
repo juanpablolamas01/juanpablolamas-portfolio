@@ -309,22 +309,6 @@ const Scene = ({ variant }) => {
                 </radialGradient>
             </defs>
 
-            {/* viewfinder: a faint centre guide and corner brackets around the framed step */}
-            <g className={cx(s.guides, s.introFade)}>
-                <line x1={L.cx} y1={r1(L.cy - 2.9 * u)} x2={L.cx} y2={r1(captionY - 16)} />
-                <path
-                    className={s.brackets}
-                    d={(() => {
-                        const x0 = r1(L.cx - 2.9 * u)
-                        const x1 = r1(L.cx + 2.9 * u)
-                        const y0 = r1(L.cy - 3.2 * u)
-                        const y1 = r1(captionY + 16)
-                        const l = 10
-                        return `M${x0} ${y0 + l}V${y0}H${x0 + l}M${x1 - l} ${y0}H${x1}V${y0 + l}M${x1} ${y1 - l}V${y1}H${x1 - l}M${x0 + l} ${y1}H${x0}V${y1 - l}`
-                    })()}
-                />
-            </g>
-
             {/* the camera: the whole strip pans left one step at a time, then fades back to the start */}
             <g className={s.reset}>
                 <g className={s.pan} style={{ '--sp': `${sp}px` }}>

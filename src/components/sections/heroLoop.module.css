@@ -54,20 +54,7 @@
     animation-play-state: paused !important;
 }
 
-/* ---------- frame & line ---------- */
-
-.guides line {
-    stroke: var(--color-border);
-    stroke-width: 1;
-    stroke-dasharray: 2 3;
-}
-
-.brackets {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-opacity: .45;
-    stroke-width: 1;
-}
+/* ---------- conductor line ---------- */
 
 .guideLine {
     fill: none;
@@ -391,12 +378,6 @@
     1% { opacity: .9; }
     8%, 100% { opacity: 0; transform: translateY(-26px); }
 }
-
-.introFade {
-    animation: introFade .6s var(--ease) both;
-}
-
-@keyframes introFade { from { opacity: 0; } }
 
 /* ---------- generated timeline (cycle 14.7s = 6 steps × 2.3s + 0.9s fade back) ---------- */
 

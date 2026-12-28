@@ -1,4 +1,6 @@
 .hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-rows: 1fr auto;
     min-height: calc(100svh - var(--header-h));
@@ -7,10 +9,10 @@
     padding: clamp(24px, 4vh, 48px) var(--pad) clamp(32px, 5vh, 56px);
 }
 
-/* Text on the left, portrait on the right; both rest on the companies line */
+/* Text on the left, the journey animation on the right */
 .top {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: end;
     gap: clamp(24px, 4vw, 64px);
 }
@@ -32,12 +34,12 @@
 
 /* ---------- headline ---------- */
 .title {
-    max-width: 11ch;
-    margin: 0 0 clamp(24px, 4vh, 40px);
-    font-size: clamp(48px, 7vw, 116px);
+    max-width: 15ch;
+    margin: 0 0 clamp(24px, 4vh, 36px);
+    font-size: clamp(40px, 4.8vw, 76px);
     font-weight: 650;
-    letter-spacing: -0.05em;
-    line-height: 0.98;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
 }
 
 /* Head-and-shoulders crop of the cut-out portrait, on an accent-blue circle */
@@ -77,6 +79,36 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+}
+
+/* ---------- hover grid ----------
+   A static grid revealed only around the pointer (soft radial mask driven by
+   --mx / --my, set in hero.jsx). Nothing moves but the reveal; no grid on touch. */
+.grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
+    mask-image: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, .45) 45%, transparent 100%);
+    transition: opacity .6s var(--ease);
+    --grid-line: color-mix(in srgb, var(--color-text-muted) 22%, transparent);
+}
+
+.gridOn .grid {
+    opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .grid {
+        display: none;
+    }
 }
 
 /* ---------- product-loop visual ---------- */

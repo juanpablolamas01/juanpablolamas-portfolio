@@ -38,13 +38,15 @@ const RevealText = ({ as = 'h2', segments, className, delay = 0, stagger = 0.035
     )
 }
 
-// Clip each word so it rises from an invisible baseline; the padding keeps descenders visible
+// Clip each word so it rises from an invisible baseline. The mask is padded on every side
+// (and pulled back with negative margins, so layout is unchanged) so tight letter-spacing,
+// side bearings and descenders are never cut off.
 const wordMask = {
     display: 'inline-block',
     overflow: 'hidden',
     verticalAlign: 'top',
-    paddingBottom: '0.12em',
-    marginBottom: '-0.12em',
+    padding: '0.06em 0.14em 0.16em',
+    margin: '-0.06em -0.14em -0.16em',
 }
 
 export default RevealText

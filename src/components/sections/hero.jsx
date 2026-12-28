@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'motion/react'
 import { RiArrowDownLine, RiArrowRightLine } from '@remixicon/react'
@@ -18,9 +18,54 @@ const fadeUp = (delay, y = 16) => ({
     transition: { duration: 0.9, ease, delay },
 })
 
+// Reveals the background grid around the pointer. Mouse/trackpad only; the CSS variables
+// are written at most once per frame.
+const useGridReveal = () => {
+    const ref = useRef(null)
+    const [active, setActive] = useState(false)
+
+    useEffect(() => {
+        const el = ref.current
+        if (!el || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+        let frame = 0
+        let x = 0
+        let y = 0
+        const paint = () => {
+            frame = 0
+            el.style.setProperty('--mx', `${x}px`)
+            el.style.setProperty('--my', `${y}px`)
+        }
+        const onMove = (e) => {
+            if (e.pointerType !== 'mouse') return
+            setActive(true) // also covers a pointer that was already inside on load
+            const rect = el.getBoundingClientRect()
+            x = e.clientX - rect.left
+            y = e.clientY - rect.top
+            if (!frame) frame = requestAnimationFrame(paint)
+        }
+        const onEnter = (e) => e.pointerType === 'mouse' && setActive(true)
+        const onLeave = () => setActive(false)
+        el.addEventListener('pointermove', onMove)
+        el.addEventListener('pointerenter', onEnter)
+        el.addEventListener('pointerleave', onLeave)
+        return () => {
+            cancelAnimationFrame(frame)
+            el.removeEventListener('pointermove', onMove)
+            el.removeEventListener('pointerenter', onEnter)
+            el.removeEventListener('pointerleave', onLeave)
+        }
+    }, [])
+
+    return [ref, active]
+}
+
 const Hero = () => {
+    const [heroRef, gridOn] = useGridReveal()
+
     return (
-        <section className={styles.hero} aria-label="Intro">
+        <section ref={heroRef} className={`${styles.hero} ${gridOn ? styles.gridOn : ''}`} aria-label="Intro">
+            <div className={styles.grid} aria-hidden="true" />
+
             <div className={styles.top}>
                 <div className={styles.intro}>
                     <motion.p className={styles.greeting} {...fadeUp(0)}>
