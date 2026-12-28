@@ -31,7 +31,7 @@ export const projectsData = [
                         {
                             type: "glance",
                             items: [
-                                { label: "The problem", text: "Companies sourced tech talent on Geekhunter, then exported candidates to another ATS to run the rest of hiring. The platform was an entry point, not a system of record." },
+                                { label: "The challenge", text: "Companies sourced tech talent on Geekhunter, then exported candidates to another ATS to run the rest of hiring. The platform was an entry point, not a system of record." },
                                 { label: "What I did", text: "Led discovery and on-site strategy workshops with the founders, reframed the product as an ATS built around the marketplace, and designed the MVP and its AI features through to frontend." },
                                 { label: "The result", text: "The ATS MVP went live in March 2025 and became a core, revenue-driving product that took Geekhunter beyond Brazil." },
                             ],
@@ -50,8 +50,8 @@ export const projectsData = [
                     ],
                 },
                 {
-                    id: "problem",
-                    nav: "Problem",
+                    id: "context",
+                    nav: "Context",
                     tone: "alt",
                     title: "Strong at sourcing talent. Weak at running hiring.",
                     blocks: [
@@ -380,149 +380,206 @@ export const projectsData = [
         client: "Howdy.com",
         services: "UX/UI Design · Design-to-code",
         projectType: "Growth Website",
-        contentSections: [
-            {
-                type: "heading",
-                level: 2,
-                text: "Overview"
-            },
-            {
-                type: "paragraph",
-                text: "TL;DR — I designed and helped ship a performance-first, SEO-driven website for Howdy from scratch. Within a year it ranked organically with no paid media, and the share of developers hired through the platform more than doubled."
-            },
-            {
-                type: "paragraph",
-                text: "Howdy is one of the leading platforms connecting US companies with top Latin American developers. In December 2023, we faced the challenge of repositioning Howdy as a top-of-mind hiring solution across search engines and AI-assisted search experiences."
-            },
-            {
-                type: "paragraph",
-                text: "The goal was not to redesign a marketing website, but to build a high-performance, search-driven product experience from scratch."
-            },
-            {
-                type: "image",
-                src: "/images/projects/howdy1.jpg",
-                alt: "Howdy.com overview"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "The Challenge"
-            },
-            {
-                type: "paragraph",
-                text: "Howdy needed to:"
-            },
-            {
-                type: "list",
-                items: [
-                    "Be recognized as a top hiring platform in traditional search engines and AI-powered assistants.",
-                    "Achieve high authority and visibility without relying on paid media.",
-                    "Communicate talent quality and scale immediately to hiring companies.",
-                    "Load extremely fast to maximize SEO and performance metrics.",
-                    "Go beyond a static corporate website and offer product-like interactions."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "This required designing a site where efficiency, performance, and clarity were the primary design drivers."
-            },
-            {
-                type: "image",
-                src: "/images/projects/howdy2.jpg",
-                alt: "Howdy challenge visualization"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Strategy & Approach"
-            },
-            {
-                type: "paragraph",
-                text: "From the start, we treated Howdy.com as a growth-oriented product, not a brand website."
-            },
-            {
-                type: "paragraph",
-                text: "Key strategic decisions included:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Performance-first design to maximize loading speed and Core Web Vitals.",
-                    "- A minimalist, business-oriented visual language where aesthetics were secondary to function.",
-                    "- Clear positioning focused on hiring outcomes, not features.",
-                    "- Early exposure to talent quality through product-like components (developer search by skills and seniority).",
-                    "- Strong content foundations (blog, glossary, structured pages) to build long-term authority."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "The website needed to give companies a fast, credible \"preview\" of the talent they could access through Howdy."
-            },
-            {
-                type: "image",
-                src: "/images/projects/howdy3.jpg",
-                alt: "Strategy and approach"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Design & Execution"
-            },
-            {
-                type: "paragraph",
-                text: "We designed and built the site from scratch with a strong collaboration between design, development, and SEO strategy."
-            },
-            {
-                type: "paragraph",
-                text: "The result was:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- A fast, scalable web architecture optimized for organic discovery.",
-                    "- A clear and direct user journey focused on hiring intent.",
-                    "- Content structures designed to perform well both in traditional search engines and AI-driven queries."
-                ]
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Impact"
-            },
-
-            {
-                type: "paragraph",
-                text: "Within less than a year:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Howdy achieved strong organic positioning without any paid media investment.",
-                    "- Visibility across search engines and AI-assisted searches increased significantly.",
-                    "- The percentage of developers hired through the platform more than doubled.",
-                    "- The website became a key growth driver rather than a passive institutional presence."
-                ]
-            },
-
-            {
-                type: "heading",
-                level: 2,
-                text: "My Role"
-            },
-            {
-                type: "paragraph",
-                text: "I worked as Product Designer, responsible for:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- UX and UI design with a performance-first mindset.",
-                    "- Close collaboration with engineering and SEO specialists.",
-                    "- Designing scalable components aligned with long-term content and growth goals."
-                ]
-            },
-
-        ],
+        caseStudy: {
+            summary: "I designed and helped ship a performance-first, SEO-driven website for Howdy from scratch. Within a year it ranked organically with no paid media, and the share of developers hired through the platform more than doubled.",
+            meta: [
+                { label: "Role", value: "Product Designer" },
+                { label: "Timeline", value: "Dec 2023 – 2024" },
+                { label: "Team", value: "Design, engineering, SEO specialists", todo: "Add team size and the key roles you worked with." },
+                { label: "Scope", value: "UX/UI · Scalable components · Design-to-code" },
+            ],
+            sections: [
+                {
+                    id: "overview",
+                    nav: "Overview",
+                    title: "At a glance",
+                    blocks: [
+                        {
+                            type: "glance",
+                            items: [
+                                { label: "The challenge", text: "Make Howdy a top-of-mind hiring solution across search engines and AI-assisted search, without relying on paid media." },
+                                { label: "What I did", text: "Designed a performance-first, search-driven website from scratch, with product-like components that preview talent quality, working closely with engineering and SEO." },
+                                { label: "The result", text: "Strong organic positioning in less than a year with no paid media, and the share of developers hired through the platform more than doubled." },
+                            ],
+                        },
+                        {
+                            type: "stats",
+                            title: "Key outcomes",
+                            items: [
+                                { value: "2×+", label: "Share of developers hired through the platform, more than doubled" },
+                                { value: "< 1 yr", label: "To strong organic positioning" },
+                                { value: "$0", label: "Paid media behind that growth" },
+                                { todo: "Add verified organic metrics (traffic growth, rankings for key queries, Core Web Vitals, AI-search visibility)." },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "context",
+                    nav: "Context",
+                    tone: "alt",
+                    title: "Top of mind for hiring, in search engines and AI assistants",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: [
+                                "Howdy is one of the leading platforms connecting US companies with top Latin American developers. In December 2023 we took on the challenge of repositioning Howdy as a top-of-mind hiring solution across search engines and AI-assisted search experiences.",
+                                "The goal was not to redesign a marketing website, but to build a high-performance, search-driven product experience from scratch.",
+                            ],
+                        },
+                        {
+                            type: "cards",
+                            title: "What the website had to do",
+                            numbered: true,
+                            columns: 3,
+                            items: [
+                                { title: "Be recognized as a top hiring platform", text: "In traditional search engines and AI-powered assistants." },
+                                { title: "Earn authority without paid media", text: "High visibility built organically." },
+                                { title: "Show talent quality and scale", text: "Immediately, to hiring companies." },
+                                { title: "Load extremely fast", text: "To maximize SEO and performance metrics." },
+                                { title: "Feel like a product", text: "Product-like interactions, beyond a static corporate website." },
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/howdy1.jpg",
+                            alt: "Howdy.com home page",
+                            caption: "The new Howdy.com home page.",
+                            width: 1440,
+                            height: 900,
+                        },
+                        {
+                            type: "callout",
+                            label: "The bet",
+                            text: "Treat Howdy.com as a growth-oriented product, not a brand website.",
+                        },
+                    ],
+                },
+                {
+                    id: "decisions",
+                    nav: "Decisions",
+                    title: "Decisions & trade-offs",
+                    intro: "Efficiency, performance and clarity were the primary design drivers.",
+                    blocks: [
+                        {
+                            type: "decisions",
+                            items: [
+                                {
+                                    title: "Performance first",
+                                    why: "Loading speed and Core Web Vitals were maximized because the site had to win on SEO and performance metrics.",
+                                    tradeoff: "A minimalist, business-oriented visual language where aesthetics were secondary to function.",
+                                },
+                                {
+                                    title: "Position on hiring outcomes, not features",
+                                    why: "A clear, direct journey focused on hiring intent.",
+                                },
+                                {
+                                    title: "Show talent early, like a product",
+                                    why: "Product-like components such as developer search by skills and seniority gave companies a fast, credible preview of the talent they could access.",
+                                },
+                                {
+                                    title: "Invest in content foundations",
+                                    why: "A blog, a glossary and structured pages built long-term authority, designed to perform in both traditional search and AI-driven queries.",
+                                },
+                            ],
+                        },
+                        { type: "todo", text: "Add the trade-off behind decisions 02–04: what did each one cost or rule out?" },
+                    ],
+                },
+                {
+                    id: "execution",
+                    nav: "Execution",
+                    tone: "alt",
+                    title: "Designed and built from scratch",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: ["We designed and built the site from scratch, with close collaboration between design, development and SEO strategy."],
+                        },
+                        {
+                            type: "cards",
+                            variant: "check",
+                            columns: 3,
+                            items: [
+                                { title: "A fast, scalable web architecture optimized for organic discovery." },
+                                { title: "A clear and direct user journey focused on hiring intent." },
+                                { title: "Content structures that perform in traditional search engines and AI-driven queries." },
+                            ],
+                        },
+                        {
+                            type: "gallery",
+                            images: [
+                                {
+                                    src: "/images/projects/howdy2.jpg",
+                                    alt: "Developer search by skill category on Howdy.com",
+                                    caption: "Developer search by skills: a product-like preview of the talent pool.",
+                                    width: 1440,
+                                    height: 900,
+                                },
+                                {
+                                    src: "/images/projects/howdy3.jpg",
+                                    alt: "Developer profiles with bio and skills",
+                                    caption: "Developer profiles that show skills and experience up front.",
+                                    width: 1440,
+                                    height: 900,
+                                },
+                            ],
+                        },
+                        { type: "todo", text: "Add how the work ran: phases, how design and SEO fed into each other, and any AI tools you used in the build." },
+                    ],
+                },
+                {
+                    id: "impact",
+                    nav: "Impact",
+                    tone: "dark",
+                    title: "From a passive presence to a growth driver",
+                    blocks: [
+                        {
+                            type: "callout",
+                            variant: "quote",
+                            label: "Within less than a year",
+                            text: "The share of developers hired through the platform more than doubled.",
+                        },
+                        {
+                            type: "cards",
+                            variant: "check",
+                            columns: 3,
+                            items: [
+                                { title: "Strong organic positioning without any paid media investment." },
+                                { title: "Visibility across search engines and AI-assisted searches increased significantly." },
+                                { title: "The website became a key growth driver rather than a passive institutional presence." },
+                            ],
+                        },
+                        { type: "todo", text: "Add a short reflection: what you'd do differently, or what the site still doesn't solve." },
+                    ],
+                },
+                {
+                    id: "role",
+                    nav: "My role",
+                    title: "My role",
+                    blocks: [
+                        {
+                            type: "split",
+                            text: ["I worked as Product Designer, responsible for:"],
+                            list: [
+                                "UX and UI design with a performance-first mindset",
+                                "Close collaboration with engineering and SEO specialists",
+                                "Designing scalable components aligned with long-term content and growth goals",
+                            ],
+                            aside: {
+                                type: "cards",
+                                title: "Who I worked with",
+                                columns: 1,
+                                items: [
+                                    { title: "Engineering", text: "Designed and built the site from scratch together." },
+                                    { title: "SEO specialists", text: "Search and content strategy behind every page structure." },
+                                ],
+                            },
+                        },
+                    ],
+                },
+            ],
+        },
         galleryImages: []
     },
     {
@@ -537,112 +594,195 @@ export const projectsData = [
         client: "Geekhunter",
         services: "UX/UI Design · Design-to-code",
         projectType: "Website",
-        contentSections: [
-            {
-                type: "heading",
-                level: 2,
-                text: "Overview"
-            },
-            {
-                type: "paragraph",
-                text: "TL;DR — I redesigned and rebuilt Geekhunter's Brazilian website in a tight 30-day window, aligning it with the new ATS product and its visual language on a modern, faster, more maintainable stack."
-            },
-            {
-                type: "paragraph",
-                text: "After launching the ATS, it became clear that Geekhunter's main website for the Brazilian market no longer reflected the product, the strategy, or the company's positioning."
-            },
-            {
-                type: "paragraph",
-                text: "The website was outdated both in content—still focused almost exclusively on the marketplace—and in UI and technology, having been originally built between 2015 and 2016."
-            },
-
-            {
-                type: "heading",
-                level: 2,
-                text: "The Challenge"
-            },
-            {
-                type: "list",
-                items: [
-                    "- The site no longer represented Geekhunter's evolution into a full ATS platform.",
-                    "- Messaging was misaligned with the new product offering.",
-                    "- The visual language and technical stack felt outdated.",
-                    "- The website remained a critical entry point for both candidates and clients."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "A fast but well-executed update was essential to support the new product strategy."
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-web-2.png",
-                alt: "Challenge visualization"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Approach & Execution"
-            },
-            {
-                type: "paragraph",
-                text: "In June 2025, we redesigned and rebuilt Geekhunter.br in a tight 30-day timeframe, covering both design and development."
-            },
-            {
-                type: "paragraph",
-                text: "Key decisions included:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Aligning the website's UI with the visual language of the ATS.",
-                    "- Updating content to reflect the new end-to-end hiring platform.",
-                    "- Using modern, performance-oriented web technologies.",
-                    "- Prioritizing clarity, trust, and scalability over visual excess."
-                ]
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-web-3.png",
-                alt: "Approach and execution"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Outcome"
-            },
-            {
-                type: "list",
-                items: [
-                    "A modern, cohesive web experience aligned with Geekhunter's core product.",
-                    "Clear communication of the ATS offering to the Brazilian market.",
-                    "Improved consistency across product, brand, and marketing touchpoints.",
-                    "A faster, more maintainable website ready to scale."
-                ]
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-web-mobile.png",
-                alt: "Final outcome"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "My Role"
-            },
-            {
-                type: "paragraph",
-                text: "Product Designer, leading:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- UX and UI design.",
-                    "- Content alignment.",
-                    "- Close collaboration with engineering under tight deadlines."
-                ]
-            }
-        ],
+        caseStudy: {
+            summary: "I redesigned and rebuilt Geekhunter's Brazilian website in a tight 30-day window, aligning it with the new ATS product and its visual language on a modern, faster, more maintainable stack.",
+            meta: [
+                { label: "Role", value: "Product Designer, leading UX/UI and content alignment" },
+                { label: "Timeline", value: "June 2025 · 30 days" },
+                { label: "Team", value: "Design and engineering", todo: "Add team size and the key roles you worked with." },
+                { label: "Scope", value: "UX/UI · Content · Design-to-code" },
+            ],
+            sections: [
+                {
+                    id: "overview",
+                    nav: "Overview",
+                    title: "At a glance",
+                    blocks: [
+                        {
+                            type: "glance",
+                            items: [
+                                { label: "The challenge", text: "After the ATS launch, the Brazilian website still sold a marketplace, on UI and technology from 2015–2016." },
+                                { label: "What I did", text: "Redesigned the site around the ATS's visual language and messaging, and rebuilt it with engineering on a modern, performance-oriented stack." },
+                                { label: "The result", text: "A modern, cohesive website that clearly communicates the ATS to the Brazilian market, shipped in 30 days." },
+                            ],
+                        },
+                        {
+                            type: "stats",
+                            title: "Key outcomes",
+                            items: [
+                                { value: "30 days", label: "To redesign and rebuild the site" },
+                                { value: "~10 yrs", label: "Age of the site it replaced, built in 2015–2016" },
+                                { todo: "Add a verified result (demo requests, page speed before/after, bounce rate)." },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "context",
+                    nav: "Context",
+                    tone: "alt",
+                    title: "The product had become an ATS. The website still sold a marketplace.",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: [
+                                "After launching the ATS, it became clear that Geekhunter's main website for the Brazilian market no longer reflected the product, the strategy, or the company's positioning.",
+                                "The website was outdated both in content, still focused almost exclusively on the marketplace, and in UI and technology, having been originally built between 2015 and 2016.",
+                            ],
+                        },
+                        {
+                            type: "cards",
+                            title: "What had to change",
+                            numbered: true,
+                            columns: 4,
+                            items: [
+                                { title: "The site no longer represented the full ATS platform" },
+                                { title: "Messaging was misaligned with the new offering" },
+                                { title: "The visual language and stack felt outdated" },
+                                { title: "It was still a critical entry point for candidates and clients" },
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/geekhunter-web-1.png",
+                            alt: "New Geekhunter.br home page hero",
+                            caption: "The new home page puts the all-in-one ATS front and center.",
+                            width: 1878,
+                            height: 946,
+                        },
+                        {
+                            type: "callout",
+                            label: "The brief",
+                            text: "A fast but well-executed update, essential to support the new product strategy.",
+                        },
+                    ],
+                },
+                {
+                    id: "decisions",
+                    nav: "Decisions",
+                    title: "Decisions & trade-offs",
+                    blocks: [
+                        {
+                            type: "decisions",
+                            items: [
+                                {
+                                    title: "Borrow the ATS's visual language",
+                                    why: "The website and the product needed to feel like one experience across product, brand and marketing touchpoints.",
+                                },
+                                {
+                                    title: "Rewrite the content around the end-to-end platform",
+                                    why: "The messaging was misaligned with the new product offering and still sold only the marketplace.",
+                                },
+                                {
+                                    title: "Move to a modern, performance-oriented stack",
+                                    why: "The original site dated from 2015–2016; the new one had to be faster and more maintainable.",
+                                },
+                                {
+                                    title: "Clarity, trust and scalability over visual excess",
+                                    why: "The site remained a critical entry point for both candidates and clients.",
+                                    tradeoff: "Less visual flourish, by design.",
+                                },
+                            ],
+                        },
+                        { type: "todo", text: "Add the trade-offs behind decisions 01–03, and what the 30-day window forced you to cut." },
+                    ],
+                },
+                {
+                    id: "execution",
+                    nav: "Execution",
+                    tone: "alt",
+                    title: "Redesigned and rebuilt in 30 days",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: ["In June 2025 we redesigned and rebuilt Geekhunter.br in a tight 30-day timeframe, covering both design and development."],
+                        },
+                        {
+                            type: "gallery",
+                            images: [
+                                {
+                                    src: "/images/projects/geekhunter-web-2.png",
+                                    alt: "Client logos and platform proof points on Geekhunter.br",
+                                    caption: "Social proof and scale for hiring companies.",
+                                    width: 1928,
+                                    height: 1022,
+                                },
+                                {
+                                    src: "/images/projects/geekhunter-web-3.png",
+                                    alt: "Three-step hiring explanation on Geekhunter.br",
+                                    caption: "How hiring works, explained in three steps.",
+                                    width: 1921,
+                                    height: 1021,
+                                },
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/geekhunter-web-mobile.png",
+                            alt: "Geekhunter.br on mobile: navigation, job search and job listings",
+                            caption: "Mobile: navigation, job search and job listings for candidates.",
+                            width: 1440,
+                            height: 900,
+                        },
+                        { type: "todo", text: "Add how the 30 days ran: how design and build overlapped, and any AI tools you used to move faster." },
+                    ],
+                },
+                {
+                    id: "outcome",
+                    nav: "Outcome",
+                    tone: "dark",
+                    title: "One story across product, brand and marketing",
+                    blocks: [
+                        {
+                            type: "cards",
+                            variant: "check",
+                            columns: 2,
+                            items: [
+                                { title: "A modern, cohesive web experience aligned with Geekhunter's core product." },
+                                { title: "Clear communication of the ATS offering to the Brazilian market." },
+                                { title: "Improved consistency across product, brand and marketing touchpoints." },
+                                { title: "A faster, more maintainable website ready to scale." },
+                            ],
+                        },
+                        { type: "todo", text: "Add a short reflection: what you'd do with more time, or what the site still doesn't solve." },
+                    ],
+                },
+                {
+                    id: "role",
+                    nav: "My role",
+                    title: "My role",
+                    blocks: [
+                        {
+                            type: "split",
+                            text: ["Product Designer, leading:"],
+                            list: [
+                                "UX and UI design",
+                                "Content alignment",
+                                "Close collaboration with engineering under tight deadlines",
+                            ],
+                            aside: {
+                                type: "cards",
+                                title: "Who I worked with",
+                                columns: 1,
+                                items: [
+                                    { title: "Engineering", text: "Rebuilt the site together under a 30-day deadline." },
+                                ],
+                            },
+                        },
+                    ],
+                },
+            ],
+        },
         galleryImages: []
     },
     {
@@ -657,112 +797,173 @@ export const projectsData = [
         client: "Gravia",
         services: "Product Design · Design-to-code",
         projectType: "0→1 SaaS Launch",
-        contentSections: [
-            {
-                type: "heading",
-                level: 2,
-                text: "Overview"
-            },
-            {
-                type: "paragraph",
-                text: "TL;DR — End-to-end product design and build for Gravia, an early-stage AI-first SaaS. I owned the full execution — from design decisions straight to production code — and shipped the launch experience and waitlist in about 7 days, with no separate Figma phase."
-            },
-            {
-                type: "paragraph",
-                text: "Gravia is an early-stage SaaS product focused on improving performance for marketing agencies. The goal of this project was to quickly launch a high-quality experience to activate the product waitlist and establish a strong, AI-oriented brand presence."
-            },
-            {
-                type: "image",
-                src: "/images/projects/gravia-1.png",
-                alt: "Gravia website overview"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Approach"
-            },
-            {
-                type: "paragraph",
-                text: "I worked as Product Designer and Web Builder, owning the full execution from design decisions to production."
-            },
-            {
-                type: "paragraph",
-                text: "Key aspects of the process:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Focus on speed and clarity over exploration.",
-                    "- No Figma prototyping phase — decisions were made directly in code.",
-                    "- Use of a simple base layout, customized through component and style modifications.",
-                    "- Integration of 3D assets built in Spline to reinforce a modern, AI-driven aesthetic."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "The website was designed and shipped in approximately 7 days."
-            },
-            {
-                type: "image",
-                src: "/images/projects/gravia-2.png",
-                alt: "Design approach"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Execution & Stack"
-            },
-            {
-                type: "list",
-                items: [
-                    "- React.",
-                    "- CSS.",
-                    "- React-based static build.",
-                    "- Vercel for deployment and hosting."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "This setup allowed for fast iteration, excellent performance, and a smooth path to production."
-            },
-            {
-                type: "image",
-                src: "/images/projects/gravia-3.png",
-                alt: "Technical execution"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Outcome"
-            },
-            {
-                type: "list",
-                items: [
-                    "- A fast, lightweight website ready to capture early demand.",
-                    "- Clear positioning aligned with an AI-first SaaS product.",
-                    "- A successful activation of the product waitlist.",
-                    "- A practical example of how I bridge design and development to move quickly."
-                ]
-            },
-
-            {
-                type: "heading",
-                level: 2,
-                text: "Why This Project Matters?"
-            },
-            {
-                type: "paragraph",
-                text: "This project highlights my ability to:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Independently ship simple web products end to end.",
-                    "- Make pragmatic technical decisions as a designer.",
-                    "- Collaborate effectively with engineers by speaking the same language."
-                ]
-            }
-        ],
+        caseStudy: {
+            summary: "End-to-end product design and build for Gravia, an early-stage AI-first SaaS for marketing agencies. I owned the full execution, from design decisions straight to production code, and shipped the launch experience and waitlist in about 7 days, with no separate Figma phase.",
+            meta: [
+                { label: "Role", value: "Product Designer & Web Builder" },
+                { label: "Timeline", value: "2026 · about 7 days" },
+                { label: "Ownership", value: "Full execution, from design decisions to production" },
+                { label: "Stack", value: "React · CSS · Spline · Vercel" },
+            ],
+            sections: [
+                {
+                    id: "overview",
+                    nav: "Overview",
+                    title: "At a glance",
+                    blocks: [
+                        {
+                            type: "glance",
+                            items: [
+                                { label: "The challenge", text: "Launch a high-quality experience quickly, to activate the product waitlist and establish a strong, AI-oriented brand presence." },
+                                { label: "What I did", text: "Designed and built the site directly in code, with no Figma phase, customizing a simple base layout and integrating 3D assets built in Spline." },
+                                { label: "The result", text: "A fast, lightweight website, shipped in about 7 days, that successfully activated the product waitlist." },
+                            ],
+                        },
+                        {
+                            type: "stats",
+                            title: "Key outcomes",
+                            items: [
+                                { value: "~7 days", label: "From first decision to production" },
+                                { value: "Code-first", label: "Design decisions made directly in code, no Figma phase" },
+                                { todo: "Add waitlist numbers (sign-ups, conversion rate) if they can be shared." },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "context",
+                    nav: "Context",
+                    tone: "alt",
+                    title: "An AI-first SaaS that needed to launch, fast",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: [
+                                "Gravia is an early-stage SaaS product focused on improving performance for marketing agencies.",
+                                "The goal of this project was to quickly launch a high-quality experience to activate the product waitlist and establish a strong, AI-oriented brand presence.",
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/gravia-1.png",
+                            alt: "Gravia launch site hero",
+                            caption: "The launch site's hero, positioning Gravia for marketing teams.",
+                            width: 1921,
+                            height: 1017,
+                        },
+                    ],
+                },
+                {
+                    id: "decisions",
+                    nav: "Decisions",
+                    title: "Decisions & trade-offs",
+                    intro: "Speed and clarity over exploration.",
+                    blocks: [
+                        {
+                            type: "decisions",
+                            items: [
+                                {
+                                    title: "Skip the Figma phase; decide in code",
+                                    why: "Speed and clarity mattered more than exploration for a waitlist launch.",
+                                    tradeoff: "Less upfront exploration of alternatives.",
+                                },
+                                {
+                                    title: "Customize a simple base layout",
+                                    why: "Starting from a simple base and modifying components and styles was the fastest path to a polished result.",
+                                },
+                                {
+                                    title: "3D assets built in Spline",
+                                    why: "They reinforce a modern, AI-driven aesthetic.",
+                                },
+                                {
+                                    title: "A static React build on Vercel",
+                                    why: "Fast iteration, excellent performance and a smooth path to production.",
+                                },
+                            ],
+                        },
+                        { type: "todo", text: "Add the trade-offs behind decisions 02–04 (e.g. what the base layout limited, the performance cost of 3D)." },
+                    ],
+                },
+                {
+                    id: "build",
+                    nav: "Build",
+                    tone: "alt",
+                    title: "Designed and shipped in about 7 days",
+                    blocks: [
+                        {
+                            type: "cards",
+                            title: "Stack",
+                            columns: 4,
+                            items: [
+                                { title: "React", text: "Components customized from a simple base layout." },
+                                { title: "CSS", text: "Style modifications for the brand." },
+                                { title: "Static build", text: "A React-based static build." },
+                                { title: "Vercel", text: "Deployment and hosting." },
+                            ],
+                        },
+                        {
+                            type: "split",
+                            eyebrow: "Design-to-code",
+                            title: "Decisions made directly in code",
+                            text: ["This setup allowed for fast iteration, excellent performance and a smooth path to production."],
+                            todo: "Describe your AI-assisted workflow honestly, if you used one: what sped up, and what you had to fix by hand.",
+                            media: {
+                                src: "/images/projects/gravia-2.png",
+                                alt: "Gravia product pillars, including human-in-the-loop AI",
+                                caption: "Feature sections for the product's pillars, including human-in-the-loop AI.",
+                                width: 1928,
+                                height: 1009,
+                            },
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/gravia-3.png",
+                            alt: "Gravia on mobile, including the waitlist form",
+                            caption: "Mobile, down to the waitlist form.",
+                            width: 1440,
+                            height: 900,
+                        },
+                    ],
+                },
+                {
+                    id: "outcome",
+                    nav: "Outcome",
+                    tone: "dark",
+                    title: "Ready to capture early demand",
+                    blocks: [
+                        {
+                            type: "cards",
+                            variant: "check",
+                            columns: 3,
+                            items: [
+                                { title: "A fast, lightweight website ready to capture early demand." },
+                                { title: "Clear positioning aligned with an AI-first SaaS product." },
+                                { title: "A successful activation of the product waitlist." },
+                            ],
+                        },
+                        { type: "todo", text: "Add a short reflection: what you'd change with more time." },
+                    ],
+                },
+                {
+                    id: "why",
+                    nav: "Why it matters",
+                    title: "Why this project matters",
+                    intro: "A practical example of how I bridge design and development to move quickly.",
+                    blocks: [
+                        {
+                            type: "cards",
+                            numbered: true,
+                            columns: 3,
+                            items: [
+                                { title: "Ship simple web products end to end, independently" },
+                                { title: "Make pragmatic technical decisions as a designer" },
+                                { title: "Collaborate with engineers by speaking the same language" },
+                            ],
+                        },
+                    ],
+                },
+            ],
+        },
         galleryImages: []
     }
 ]

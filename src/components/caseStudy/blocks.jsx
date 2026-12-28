@@ -41,7 +41,7 @@ const List = ({ items = [] }) => (
     </Reveal>
 )
 
-// Problem / what I did / result: the 30-second read at the top of a case
+// Challenge / what I did / result: the 30-second read at the top of a case
 const Glance = ({ items = [] }) => (
     <div className={styles.glance}>
         {items.map(({ label, text }, i) => (
@@ -73,7 +73,7 @@ const Stats = ({ title, items = [], compact }) => (
     </div>
 )
 
-// Generic card grid: problems, insights, features, collaborators. `variant: "check"` for outcome lists.
+// Generic card grid: challenges, insights, features, collaborators. `variant: "check"` for outcome lists.
 const Cards = ({ title, items = [], numbered, columns = 3, variant }) => (
     <div>
         <BlockTitle>{title}</BlockTitle>
