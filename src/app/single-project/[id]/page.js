@@ -8,6 +8,7 @@ import InfiniteCarousel from '@/components/InfiniteCarousel'
 import RevealText from '@/components/animations/revealText'
 import SlideUp from '@/components/animations/slideUp'
 import ParallaxImage from '@/components/animations/parallaxImage'
+import CaseStudy from '@/components/caseStudy/caseStudy'
 import styles from './page.module.css'
 
 const sortedProjects = [...projectsData].sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id))
@@ -96,6 +97,28 @@ const SingleProject = ({ params }) => {
     const index = sortedProjects.findIndex(p => p.id === project.id)
     const next = sortedProjects[(index + 1) % sortedProjects.length]
 
+    const nextLink = next.id !== project.id && (
+        <div className="container">
+            <Link href={`/single-project/${next.id}`} className={styles.next}>
+                <span className="eyebrow">Next project</span>
+                <span className={styles.nextTitle}>
+                    {next.title}
+                    <span className={styles.nextArrow} aria-hidden="true"><RiArrowRightUpLine size={28} /></span>
+                </span>
+            </Link>
+        </div>
+    )
+
+    // Structured case studies use the block-based layout; the rest keep the legacy renderer below
+    if (project.caseStudy) {
+        return (
+            <article>
+                <CaseStudy project={project} />
+                {nextLink}
+            </article>
+        )
+    }
+
     const facts = [
         { label: 'Year', value: project.year },
         { label: 'Client', value: project.client },
@@ -156,17 +179,7 @@ const SingleProject = ({ params }) => {
                 ))}
             </div>
 
-            {next.id !== project.id && (
-                <div className="container">
-                    <Link href={`/single-project/${next.id}`} className={styles.next}>
-                        <span className="eyebrow">Next project</span>
-                        <span className={styles.nextTitle}>
-                            {next.title}
-                            <span className={styles.nextArrow} aria-hidden="true"><RiArrowRightUpLine size={28} /></span>
-                        </span>
-                    </Link>
-                </div>
-            )}
+            {nextLink}
         </article>
     )
 }

@@ -1,0 +1,146 @@
+/* ---------- desktop rail: ticks on the left edge, label on the active one ---------- */
+.rail {
+    position: fixed;
+    top: 50%;
+    left: clamp(16px, 1.6vw, 28px);
+    z-index: 40;
+    display: none;
+    opacity: 0;
+    transform: translate3d(-12px, -50%, 0);
+    pointer-events: none;
+    /* Inverts against whatever surface is behind it, so it reads on light and dark sections */
+    mix-blend-mode: difference;
+    color: #fff;
+    transition: opacity .5s var(--ease), transform .7s var(--ease);
+}
+
+.rail[data-visible] {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+    pointer-events: auto;
+}
+
+.rail ol {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rail a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 28px;
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.rail i {
+    flex-shrink: 0;
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+    opacity: .45;
+    transform-origin: left;
+    transition: width .5s var(--ease), opacity .3s var(--ease);
+}
+
+.rail span {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+    white-space: nowrap;
+    transition: opacity .35s var(--ease), transform .5s var(--ease);
+}
+
+/* Hovering the rail previews every label */
+.rail:hover span {
+    opacity: .5;
+    transform: none;
+}
+
+.rail a:hover span {
+    opacity: 1;
+    transform: none;
+}
+
+/* The active label stays visible once the gutter is wide enough not to crowd the content */
+@media (min-width: 1360px) {
+    .rail a[aria-current] span {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.rail a:hover i {
+    opacity: 1;
+}
+
+.rail a[aria-current] i {
+    width: 28px;
+    opacity: 1;
+}
+
+/* ---------- mobile / tablet: sticky chip bar ---------- */
+.bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 40;
+    border-bottom: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.bar ol {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 8px var(--pad);
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+}
+
+.bar ol::-webkit-scrollbar {
+    display: none;
+}
+
+.bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+
+.num {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    opacity: .6;
+}
+
+.bar a[aria-current] {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+@media (min-width: 1200px) {
+    .rail {
+        display: block;
+    }
+
+    .bar {
+        display: none;
+    }
+}

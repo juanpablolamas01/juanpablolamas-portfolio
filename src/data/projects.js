@@ -11,278 +11,361 @@ export const projectsData = [
         client: "Geekhunter",
         services: "Product Design · UX/UI · Design-to-code",
         projectType: "B2B SaaS Platform",
-        contentSections: [
-            {
-                type: "heading",
-                level: 2,
-                text: "Overview"
-            },
-            {
-                type: "paragraph",
-                text: "TL;DR — I led the product design that turned Geekhunter from a developer marketplace into a full Applicant Tracking System (ATS) with a deeply integrated talent pool. We shipped the MVP in roughly three months, and the product moved from a cost-heavy operation to a revenue-driving one, expanding from Brazil to international clients."
-            },
-            {
-                type: "paragraph",
-                text: "Geekhunter is one of the largest developer marketplaces in Brazil, connecting companies with highly qualified tech talent. Initially, the platform functioned as a talent marketplace where companies could create job openings and invite candidates to apply."
-            },
-            {
-                type: "paragraph",
-                text: "I led the product design of a strategic shift that transformed Geekhunter from a marketplace-first platform into a full Applicant Tracking System (ATS) with a deeply integrated talent marketplace, enabling companies to manage their entire hiring process in one place."
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Context & Problem"
-            },
-            {
-                type: "paragraph",
-                text: "Despite having a strong marketplace with high-quality, responsive, and well-vetted candidates, the platform presented significant challenges:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Lengthy and fragmented job creation flows.",
-                    "- Redundant information across steps.",
-                    "- A confusing interface for daily operational use.",
-                    "- Limited support for the full hiring lifecycle."
-                ]
-            },
-            {
-                type: "image",
-                src: "/images/projects/single-project1.jpg",
-                alt: "Geekhunter challenges illustration"
-            },
-            {
-                type: "paragraph",
-                text: "Both internal recruiters (Geekhunter's Tech Recruitment as a Service team) and external clients were using Geekhunter only for a specific stage of the hiring process, then exporting candidates to their preferred ATS to continue the selection flow elsewhere."
-            },
-            {
-                type: "paragraph",
-                text: "This revealed a critical gap: Geekhunter was strong at sourcing talent, but not at supporting hiring as a system."
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Discovery & Research"
-            },
-            {
-                type: "paragraph",
-                text: "To better understand real usage patterns, I conducted:"
-            },
-            {
-                type: "list",
-                items: [
-                    "5 in-depth interviews with internal recruiters from Geekhunter's TRaaS team, who used the platform daily",
-                    "3 interviews with client-side recruiters and hiring managers, also daily users"
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "Key insights included:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Users valued the quality and responsiveness of the talent marketplace.",
-                    "- The platform was consistently used as an entry point, not a system of record.",
-                    "- Recruiters needed speed, clarity, and continuity across the hiring process.",
-                    "- The lack of an integrated ATS forced teams to rely on external tools, creating friction and operational overhead."
-                ]
-            },
-            {
-                type: "carousel",
-                images: [
-                    { src: "/images/projects/carrusel-1.jpg", alt: "Research insight 1" },
-                    { src: "/images/projects/carrusel-2.jpg", alt: "Research insight 2" },
-                    { src: "/images/projects/carrusel-3.jpg", alt: "Research insight 3" },
-                    { src: "/images/projects/carrusel-4.jpg", alt: "Research insight 4" },
-                ]
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Stakeholder Alignment & Product Strategy"
-            },
-            {
-                type: "paragraph",
-                text: "At the same time, stakeholders (Geekhunter's founders) were exploring the idea of evolving the platform into a talent-focused social network, where companies and candidates would interact more organically."
-            },
-            {
-                type: "paragraph",
-                text: "In October 2024, I traveled to Brazil to work on-site with stakeholders and the product team. We ran a series of workshops focused on:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Identifying strengths and weaknesses of the social-network concept.",
-                    "- Mapping the idea against real user behaviors and workflows.",
-                    "- Stress-testing assumptions with research findings."
-                ]
-            },
-            {
-                type: "image",
-                src: "/images/projects/single-project3.jpg",
-                alt: "Stakeholder workshops in Brazil"
-            },
-            {
-                type: "paragraph",
-                text: "After intense discussions and collaborative ideation, a key insight emerged:"
-            },
-            {
-                type: "paragraph",
-                text: "Clients were not looking for a social network. They were looking for a better way to run their hiring process."
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Defining the Opportunity"
-            },
-            {
-                type: "paragraph",
-                text: "The strategic pivot became clear:"
-            },
-            {
-                type: "paragraph",
-                text: "What if Geekhunter offered a full ATS that already included its strongest asset — the marketplace?"
-            },
-            {
-                type: "paragraph",
-                text: "This approach would:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Centralize the entire hiring flow within Geekhunter.",
-                    "- Preserve and amplify the value of the marketplace.",
-                    "- Allow hiring for any role, not only tech positions.",
-                    "- Position Geekhunter as a scalable, end-to-end B2B SaaS product."
-                ]
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-main-dashboard.png",
-                alt: "ATS opportunity visualization"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "From Strategy to MVP"
-            },
-            {
-                type: "paragraph",
-                text: "Following the on-site workshops:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- We benchmarked leading ATS platforms (Greenhouse, Lever, among others.)",
-                    "- Defined user personas grounded in real data.",
-                    "- Designed and validated core flows for an MVP ATS."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "Within two weeks, we aligned on the initial scope."
-            },
-            {
-                type: "paragraph",
-                text: "By December 2024, high-fidelity designs were ready in Figma for development, covering:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Job creation and configuration.",
-                    "- Applicant management and pipelines.",
-                    "- Marketplace access and candidate invitations."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "The goal was to support a complete, basic hiring process inside Geekhunter."
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-pipeline.png",
-                alt: "MVP design and flows"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Launch & Iteration"
-            },
-            {
-                type: "paragraph",
-                text: "By March 2025, the ATS MVP was live."
-            },
-            {
-                type: "paragraph",
-                text: "Over the following months, we expanded the platform with:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Screening questions and structured candidate evaluation.",
-                    "- Intelligent insights to support recruiter decision-making (without automation replacing human judgment).",
-                    "- A redefinition of the marketplace into a fully integrated Talent Pool.",
-                    "- Advanced filters and AI-generated candidate profiles built from uploaded CVs, powered by an LLM API running open-weight models (Qwen, Kimi) through an OpenAI-compatible gateway."
-                ]
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-candidate-profile.png",
-                alt: "Platform expansion features"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "Impact & Business Outcomes"
-            },
-            {
-                type: "paragraph",
-                text: "As adoption grew, the ATS evolved into a core product within Geekhunter's ecosystem."
-            },
-            {
-                type: "paragraph",
-                text: "Over time:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- The platform shifted from a cost-heavy operation to a sustainable revenue-driving product.",
-                    "- Geekhunter experienced a strong financial turnaround and consistent growth.",
-                    "- The product expanded beyond Brazil, supporting international clients.",
-                    "- The company prepared for expansion into the US market."
-                ]
-            },
-            {
-                type: "paragraph",
-                text: "Currently, the platform is being localized with multi-language and multi-currency support, positioning Geekhunter as a truly global SaaS solution."
-            },
-            {
-                type: "image",
-                src: "/images/projects/geekhunter-talent-invite.png",
-                alt: "Business impact and growth"
-            },
-            {
-                type: "heading",
-                level: 2,
-                text: "My Role"
-            },
-            {
-                type: "paragraph",
-                text: "I worked as the Product Designer, leading:"
-            },
-            {
-                type: "list",
-                items: [
-                    "- Product strategy and discovery.",
-                    "- UX/UI design.",
-                    "- Design and frontend of the AI features, partnering with engineering on the LLM API integration layer.",
-                    "- Close collaboration with engineering and stakeholders.",
-                    "- Continuous iteration based on real usage and business needs."
-                ]
-            },
-        ],
+        // Structured case study (rendered by src/components/caseStudy). Every fact below comes
+        // from the original write-up; anything marked `todo` is a placeholder Juan still has to
+        // fill in. TODOs render as dashed notes in `next dev` and are hidden in production builds.
+        caseStudy: {
+            summary: "I led the product design that turned Geekhunter from a developer marketplace into a full Applicant Tracking System (ATS) with a deeply integrated talent pool. The MVP shipped in roughly three months, and the product moved from a cost-heavy operation to a revenue-driving one, expanding from Brazil to international clients.",
+            meta: [
+                { label: "Role", value: "Product Designer, leading strategy, UX/UI and AI features" },
+                { label: "Timeline", value: "2024 – Present · MVP live March 2025" },
+                { label: "Team", value: "Founders, product team, engineering", todo: "Add team size and the key roles you worked with (PM, engineering lead, etc.)." },
+                { label: "Scope", value: "Discovery · Product strategy · UX/UI · Design-to-code" },
+            ],
+            sections: [
+                {
+                    id: "overview",
+                    nav: "Overview",
+                    title: "At a glance",
+                    blocks: [
+                        {
+                            type: "glance",
+                            items: [
+                                { label: "The problem", text: "Companies sourced tech talent on Geekhunter, then exported candidates to another ATS to run the rest of hiring. The platform was an entry point, not a system of record." },
+                                { label: "What I did", text: "Led discovery and on-site strategy workshops with the founders, reframed the product as an ATS built around the marketplace, and designed the MVP and its AI features through to frontend." },
+                                { label: "The result", text: "The ATS MVP went live in March 2025 and became a core, revenue-driving product that took Geekhunter beyond Brazil." },
+                            ],
+                        },
+                        {
+                            type: "stats",
+                            title: "Key outcomes",
+                            items: [
+                                { value: "~3 mo", label: "To ship the ATS MVP" },
+                                { value: "8", label: "In-depth interviews with daily users" },
+                                { value: "Cost → revenue", label: "From a cost-heavy operation to a revenue-driving product" },
+                                { value: "Brazil → global", label: "International clients, with the US market next" },
+                                { todo: "Add one verified business metric (e.g. revenue growth, companies running hiring end to end in the ATS, time-to-hire). No estimates." },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "problem",
+                    nav: "Problem",
+                    tone: "alt",
+                    title: "Strong at sourcing talent. Weak at running hiring.",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: [
+                                "Geekhunter is one of the largest developer marketplaces in Brazil, connecting companies with highly qualified tech talent. Companies created job openings and invited candidates to apply.",
+                                "Both internal recruiters (Geekhunter's Tech Recruitment as a Service team) and external clients used Geekhunter for one specific stage of hiring, then exported candidates to their preferred ATS to continue the selection flow elsewhere.",
+                            ],
+                        },
+                        {
+                            type: "cards",
+                            title: "What got in the way",
+                            numbered: true,
+                            columns: 4,
+                            items: [
+                                { title: "Lengthy, fragmented job creation flows" },
+                                { title: "Redundant information across steps" },
+                                { title: "A confusing interface for daily operational use" },
+                                { title: "Limited support for the full hiring lifecycle" },
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/single-project1.jpg",
+                            alt: "Geekhunter marketplace talent search with filters and candidate profiles",
+                            caption: "The marketplace's talent search: well-vetted candidates, but only one stage of the hiring process.",
+                            width: 1500,
+                            height: 981,
+                        },
+                        {
+                            type: "callout",
+                            label: "The gap",
+                            text: "Geekhunter was strong at sourcing talent, but not at supporting hiring as a system.",
+                        },
+                    ],
+                },
+                {
+                    id: "discovery",
+                    nav: "Discovery",
+                    title: "Users treated the platform as an entry point, not a system of record.",
+                    blocks: [
+                        {
+                            type: "split",
+                            text: ["To understand real usage patterns, I interviewed the people who used the platform every day, on both sides of the hiring process."],
+                            aside: {
+                                type: "stats",
+                                compact: true,
+                                items: [
+                                    { value: "5", label: "Internal recruiters from Geekhunter's TRaaS team" },
+                                    { value: "3", label: "Client-side recruiters and hiring managers" },
+                                ],
+                            },
+                        },
+                        {
+                            type: "cards",
+                            title: "Key insights",
+                            columns: 2,
+                            items: [
+                                { title: "The marketplace was the asset", text: "Users valued the quality and responsiveness of the talent marketplace." },
+                                { title: "An entry point, not a system of record", text: "The platform was consistently used to start hiring, never to run it." },
+                                { title: "Speed, clarity, continuity", text: "Recruiters needed all three across the whole hiring process." },
+                                { title: "External tools added overhead", text: "Without an integrated ATS, teams relied on other tools, creating friction and operational overhead." },
+                            ],
+                        },
+                        {
+                            type: "carousel",
+                            images: [
+                                { src: "/images/projects/carrusel-1.jpg", alt: "Research insight 1" },
+                                { src: "/images/projects/carrusel-2.jpg", alt: "Research insight 2" },
+                                { src: "/images/projects/carrusel-3.jpg", alt: "Research insight 3" },
+                                { src: "/images/projects/carrusel-4.jpg", alt: "Research insight 4" },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "alignment",
+                    nav: "Alignment",
+                    tone: "dark",
+                    title: "The founders wanted a social network. The research pointed elsewhere.",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: [
+                                "At the same time, Geekhunter's founders were exploring the idea of evolving the platform into a talent-focused social network, where companies and candidates would interact more organically.",
+                                "In October 2024 I traveled to Brazil to work on-site with the founders and the product team. We ran a series of workshops focused on:",
+                            ],
+                        },
+                        {
+                            type: "cards",
+                            numbered: true,
+                            columns: 3,
+                            items: [
+                                { title: "Strengths and weaknesses", text: "Of the social-network concept." },
+                                { title: "Real behavior", text: "Mapping the idea against real user behaviors and workflows." },
+                                { title: "Assumptions under pressure", text: "Stress-testing them with the research findings." },
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/single-project3.jpg",
+                            alt: "Flow map from the stakeholder workshops",
+                            caption: "Flow mapping from the on-site workshops in Brazil.",
+                            width: 1500,
+                            height: 790,
+                        },
+                        {
+                            type: "callout",
+                            variant: "quote",
+                            label: "What emerged",
+                            text: "Clients were not looking for a social network. They were looking for a better way to run their hiring process.",
+                        },
+                    ],
+                },
+                {
+                    id: "opportunity",
+                    nav: "Opportunity",
+                    tone: "alt",
+                    title: "What if Geekhunter offered a full ATS that already included its strongest asset, the marketplace?",
+                    blocks: [
+                        {
+                            type: "compare",
+                            before: {
+                                label: "Before · Marketplace-first",
+                                items: [
+                                    "Used for one stage of hiring: sourcing",
+                                    "Candidates exported to an external ATS",
+                                    "Lengthy, fragmented job creation",
+                                    "Focused on tech positions",
+                                ],
+                            },
+                            after: {
+                                label: "After · ATS with an integrated marketplace",
+                                items: [
+                                    "The entire hiring flow centralized in Geekhunter",
+                                    "The marketplace's value preserved and amplified",
+                                    "Hiring for any role, not only tech",
+                                    "A scalable, end-to-end B2B SaaS product",
+                                ],
+                            },
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/geekhunter-main-dashboard.png",
+                            alt: "ATS selection processes list with open roles",
+                            caption: "Selection processes: the ATS home for every open role.",
+                            width: 1440,
+                            height: 939,
+                        },
+                    ],
+                },
+                {
+                    id: "decisions",
+                    nav: "Decisions",
+                    title: "Decisions & trade-offs",
+                    intro: "The calls that shaped the product, and what each one cost.",
+                    blocks: [
+                        {
+                            type: "decisions",
+                            items: [
+                                {
+                                    title: "Build an ATS, not a social network",
+                                    why: "Research showed recruiters needed speed, clarity and continuity across hiring, and the workshops confirmed clients wanted a better way to run their process.",
+                                    tradeoff: "We set aside the founders' social-network concept to own the hiring workflow instead.",
+                                },
+                                {
+                                    title: "Ship a complete basic hiring flow first",
+                                    why: "The MVP covered job creation, applicant pipelines and marketplace invitations, so a team could run a whole process inside Geekhunter from day one.",
+                                    tradeoff: "Depth came later: screening questions, structured evaluation and recruiter insights shipped after launch.",
+                                },
+                                {
+                                    title: "Make the marketplace part of the ATS",
+                                    why: "Its quality and responsiveness were what users valued most, so it became an integrated Talent Pool instead of a separate destination.",
+                                    todo: "Add the trade-off: what did integrating the marketplace constrain or cost?",
+                                },
+                                {
+                                    title: "AI informs recruiters; it doesn't decide",
+                                    why: "Insights support recruiter decision-making without automation replacing human judgment.",
+                                    tradeoff: "Less automation by design, so the final call stays with the recruiter.",
+                                },
+                            ],
+                        },
+                    ],
+                },
+                {
+                    id: "process",
+                    nav: "Process",
+                    tone: "alt",
+                    title: "From workshops to a live MVP",
+                    blocks: [
+                        {
+                            type: "timeline",
+                            items: [
+                                { when: "Discovery", title: "Interviews with daily users", text: "5 internal TRaaS recruiters, 3 client-side recruiters and hiring managers." },
+                                { when: "Oct 2024", title: "On-site workshops in Brazil", text: "Stress-tested the social-network concept with the founders and the product team." },
+                                { when: "Within 2 weeks", title: "MVP scope aligned", text: "Benchmarked leading ATS platforms (Greenhouse, Lever and others), defined personas grounded in real data, and validated core flows." },
+                                { when: "Dec 2024", title: "High-fidelity designs ready", text: "Job creation and configuration, applicant management and pipelines, marketplace access and candidate invitations, ready in Figma for development." },
+                                { when: "Mar 2025", title: "ATS MVP live", text: "A complete, basic hiring process running inside Geekhunter." },
+                                { when: "After launch", title: "Iteration", text: "Screening questions, recruiter insights, the Talent Pool and AI-generated candidate profiles." },
+                                { when: "Now", title: "Going global", text: "Localization with multi-language and multi-currency support." },
+                            ],
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/geekhunter-pipeline.png",
+                            alt: "Applicant pipeline for a job opening with screening results",
+                            caption: "Applicant management and pipelines, one of the core MVP flows.",
+                            width: 1440,
+                            height: 900,
+                        },
+                    ],
+                },
+                {
+                    id: "shipped",
+                    nav: "Shipped",
+                    title: "What shipped after launch",
+                    blocks: [
+                        {
+                            type: "cards",
+                            columns: 4,
+                            items: [
+                                { title: "Screening questions", text: "Structured candidate evaluation built into each process." },
+                                { title: "Recruiter insights", text: "Intelligent insights that support decisions without replacing human judgment." },
+                                { title: "Talent Pool", text: "The marketplace redefined as a fully integrated part of the ATS." },
+                                { title: "AI candidate profiles", text: "Profiles generated from uploaded CVs, plus advanced filters." },
+                            ],
+                        },
+                        {
+                            type: "split",
+                            eyebrow: "Design-to-code",
+                            title: "AI features, designed and built",
+                            text: [
+                                "I designed and built the frontend of the AI features, partnering with engineering on the LLM API integration layer.",
+                                "Candidate profiles are generated from uploaded CVs by an LLM API running open-weight models (Qwen, Kimi) through an OpenAI-compatible gateway.",
+                            ],
+                            todo: "Describe your AI-assisted workflow honestly: where AI (e.g. Claude Code) sped up design-to-code, where it got things wrong, and how you corrected it.",
+                            media: {
+                                src: "/images/projects/geekhunter-candidate-profile.png",
+                                alt: "Candidate profile in the ATS",
+                                caption: "A candidate profile in the ATS.",
+                                width: 1442,
+                                height: 954,
+                            },
+                        },
+                        {
+                            type: "media",
+                            src: "/images/projects/geekhunter-talent-invite.png",
+                            alt: "Inviting Talent Pool professionals to a selection process",
+                            caption: "Inviting professionals from the Talent Pool straight into a selection process.",
+                            width: 1440,
+                            height: 901,
+                        },
+                    ],
+                },
+                {
+                    id: "impact",
+                    nav: "Impact",
+                    tone: "alt",
+                    title: "From a cost center to a core product",
+                    blocks: [
+                        {
+                            type: "text",
+                            paragraphs: ["As adoption grew, the ATS evolved into a core product within Geekhunter's ecosystem."],
+                        },
+                        {
+                            type: "cards",
+                            variant: "check",
+                            columns: 2,
+                            items: [
+                                { title: "The platform shifted from a cost-heavy operation to a sustainable, revenue-driving product." },
+                                { title: "Geekhunter experienced a strong financial turnaround and consistent growth." },
+                                { title: "The product expanded beyond Brazil, supporting international clients." },
+                                { title: "The company prepared for expansion into the US market." },
+                            ],
+                        },
+                        {
+                            type: "callout",
+                            label: "Today",
+                            text: "The platform is being localized with multi-language and multi-currency support, positioning Geekhunter as a truly global SaaS solution.",
+                        },
+                        { type: "todo", text: "Add a short reflection: what you'd do differently, or what the team hasn't solved yet." },
+                    ],
+                },
+                {
+                    id: "role",
+                    nav: "My role",
+                    title: "My role",
+                    blocks: [
+                        {
+                            type: "split",
+                            text: ["I worked as the Product Designer, leading:"],
+                            list: [
+                                "Product strategy and discovery",
+                                "UX/UI design",
+                                "Design and frontend of the AI features, partnering with engineering on the LLM API integration layer",
+                                "Close collaboration with engineering and stakeholders",
+                                "Continuous iteration based on real usage and business needs",
+                            ],
+                            aside: {
+                                type: "cards",
+                                title: "Who I worked with",
+                                columns: 1,
+                                items: [
+                                    { title: "Founders", text: "Product strategy and on-site workshops in Brazil." },
+                                    { title: "Internal recruiters (TRaaS)", text: "Daily users and research participants." },
+                                    { title: "Engineering", text: "Delivery of the ATS and the LLM API integration layer." },
+                                ],
+                            },
+                        },
+                    ],
+                },
+            ],
+        },
         galleryImages: []
     },
     {
